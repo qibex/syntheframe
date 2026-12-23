@@ -1,0 +1,556 @@
+{
+  "version": 1,
+  "id": "spark",
+  "nameUk": "Спарк",
+  "fileName": "rig.json",
+  "format": "png",
+  "archetype": "robot",
+  "ttsVoice": "gemini:Puck",
+  "viewBox": {
+    "width": 200,
+    "height": 300
+  },
+  "palette": {
+    "primary": "#00B8D4",
+    "secondary": "#1E2022",
+    "skin": "#D9B9A3",
+    "accent": "#FF3B5C",
+    "hair": "#1E1A18"
+  },
+  "layers": [
+    {
+      "id": "tail_base",
+      "labelUk": "Основа хвоста (Spring)",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/tail_base.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 6,
+      "pivot": {
+        "x": 79,
+        "y": 220
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "spring": {
+        "stiffness": 180,
+        "damping": 0.65,
+        "mass": 1,
+        "maxAngle": 14,
+        "lagSec": 0.05
+      },
+      "visible": true
+    },
+    {
+      "id": "tail_mid",
+      "labelUk": "Середина хвоста (Spring)",
+      "kind": "png",
+      "parent": "tail_base",
+      "src": "/api/media/assets/characters/spark/tail_mid.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 6,
+      "pivot": {
+        "x": 66,
+        "y": 246
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "spring": {
+        "stiffness": 180,
+        "damping": 0.62,
+        "mass": 1,
+        "maxAngle": 18,
+        "lagSec": 0.09
+      },
+      "visible": true
+    },
+    {
+      "id": "tail_tip",
+      "labelUk": "Кінчик хвоста (Spring)",
+      "kind": "png",
+      "parent": "tail_mid",
+      "src": "/api/media/assets/characters/spark/tail_tip.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 6,
+      "pivot": {
+        "x": 86,
+        "y": 268
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "spring": {
+        "stiffness": 180,
+        "damping": 0.58,
+        "mass": 1,
+        "maxAngle": 24,
+        "lagSec": 0.13
+      },
+      "visible": true
+    },
+    {
+      "id": "leg_left_upper",
+      "labelUk": "Ліве стегно",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/leg_left_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 6,
+      "pivot": {
+        "x": 87,
+        "y": 219
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "foot_left",
+      "labelUk": "Ліва стопа",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/foot_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 6,
+      "pivot": {
+        "x": 85,
+        "y": 253
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "leg_right_upper",
+      "labelUk": "Праве стегно",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/leg_right_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 7,
+      "pivot": {
+        "x": 115,
+        "y": 219
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "foot_right",
+      "labelUk": "Права стопа",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/foot_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 7,
+      "pivot": {
+        "x": 117,
+        "y": 252
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_left_upper",
+      "labelUk": "Ліве плече",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/arm_left_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 8,
+      "pivot": {
+        "x": 81,
+        "y": 161
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_left_lower",
+      "labelUk": "Ліве передпліччя (лікоть)",
+      "kind": "png",
+      "parent": "arm_left_upper",
+      "src": "/api/media/assets/characters/spark/arm_left_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 8,
+      "pivot": {
+        "x": 48,
+        "y": 146
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "hand_left",
+      "labelUk": "Ліва кисть",
+      "kind": "png",
+      "parent": "arm_left_lower",
+      "src": "/api/media/assets/characters/spark/hand_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 8,
+      "pivot": {
+        "x": 34,
+        "y": 145
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "fingers_left",
+      "labelUk": "Пальці лівої руки",
+      "kind": "png",
+      "parent": "hand_left",
+      "src": "/api/media/assets/characters/spark/fingers_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 8,
+      "pivot": {
+        "x": 28,
+        "y": 150
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "torso",
+      "labelUk": "Торс (основа скелету)",
+      "kind": "png",
+      "parent": null,
+      "src": "/api/media/assets/characters/spark/torso_core.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 10,
+      "pivot": {
+        "x": 92,
+        "y": 217
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "head_base",
+      "labelUk": "Голова (шия + міміка)",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/head/head_base.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 12,
+      "pivot": {
+        "x": 100,
+        "y": 167
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "spring": {
+        "stiffness": 180,
+        "damping": 0.7,
+        "mass": 1,
+        "maxAngle": 12,
+        "lagSec": 0.07
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_right_upper",
+      "labelUk": "Праве плече",
+      "kind": "png",
+      "parent": "torso",
+      "src": "/api/media/assets/characters/spark/arm_right_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 21,
+      "pivot": {
+        "x": 119,
+        "y": 157
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_right_lower",
+      "labelUk": "Праве передпліччя (лікоть)",
+      "kind": "png",
+      "parent": "arm_right_upper",
+      "src": "/api/media/assets/characters/spark/arm_right_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 21,
+      "pivot": {
+        "x": 152,
+        "y": 145
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "hand_right",
+      "labelUk": "Права кисть",
+      "kind": "png",
+      "parent": "arm_right_lower",
+      "src": "/api/media/assets/characters/spark/hand_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 22,
+      "pivot": {
+        "x": 166,
+        "y": 144
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "fingers_right",
+      "labelUk": "Пальці правої руки",
+      "kind": "png",
+      "parent": "hand_right",
+      "src": "/api/media/assets/characters/spark/fingers_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 22,
+      "pivot": {
+        "x": 172,
+        "y": 150
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "eyes",
+      "labelUk": "Очі (9 емоцій + blink)",
+      "kind": "png",
+      "parent": "head_base",
+      "src": "/api/media/assets/characters/spark/head/eyes/eyes_idle.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 14,
+      "pivot": {
+        "x": 100,
+        "y": 126
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    },
+    {
+      "id": "mouth",
+      "labelUk": "Рот (9 візем Rhubarb A–X)",
+      "kind": "png",
+      "parent": "head_base",
+      "src": "/api/media/assets/characters/spark/head/mouth/mouth_X.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "zIndex": 15,
+      "pivot": {
+        "x": 100,
+        "y": 146
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visible": true
+    }
+  ],
+  "mimicry": {
+    "eyesByEmotion": {
+      "calm": "/api/media/assets/characters/spark/head/eyes/eyes_calm.png",
+      "idle": "/api/media/assets/characters/spark/head/eyes/eyes_idle.png",
+      "tired": "/api/media/assets/characters/spark/head/eyes/eyes_tired.png",
+      "joy": "/api/media/assets/characters/spark/head/eyes/eyes_joy.png",
+      "angry": "/api/media/assets/characters/spark/head/eyes/eyes_angry.png",
+      "smug": "/api/media/assets/characters/spark/head/eyes/eyes_smug.png",
+      "shock": "/api/media/assets/characters/spark/head/eyes/eyes_shock.png",
+      "manic": "/api/media/assets/characters/spark/head/eyes/eyes_manic.png",
+      "eye_roll": "/api/media/assets/characters/spark/head/eyes/eyes_eye_roll.png"
+    },
+    "browsByEmotion": {},
+    "blinkSrc": "/api/media/assets/characters/spark/head/eyes/eyes_blink.png",
+    "cheeksByEmotion": {},
+    "mouthByViseme": {
+      "A": "/api/media/assets/characters/spark/head/mouth/mouth_A.png",
+      "B": "/api/media/assets/characters/spark/head/mouth/mouth_B.png",
+      "C": "/api/media/assets/characters/spark/head/mouth/mouth_C.png",
+      "D": "/api/media/assets/characters/spark/head/mouth/mouth_D.png",
+      "E": "/api/media/assets/characters/spark/head/mouth/mouth_E.png",
+      "F": "/api/media/assets/characters/spark/head/mouth/mouth_F.png",
+      "G": "/api/media/assets/characters/spark/head/mouth/mouth_G.png",
+      "H": "/api/media/assets/characters/spark/head/mouth/mouth_H.png",
+      "X": "/api/media/assets/characters/spark/head/mouth/mouth_X.png"
+    },
+    "fxByKey": {
+      "anger": "/api/media/assets/characters/spark/head/fx/fx_anger.png",
+      "shock": "/api/media/assets/characters/spark/head/fx/fx_shock.png",
+      "sweat": "/api/media/assets/characters/spark/head/fx/fx_sweat.png"
+    },
+    "proceduralFallback": false,
+    "placement": {
+      "head": {
+        "mode": "full_canvas"
+      },
+      "brows": {
+        "mode": "full_canvas"
+      },
+      "eyes": {
+        "mode": "full_canvas"
+      },
+      "mouth": {
+        "mode": "full_canvas"
+      },
+      "fx": {
+        "mode": "full_canvas"
+      }
+    }
+  },
+  "deform": {
+    "enabled": true,
+    "squashStrength": 0.18,
+    "motionSkewMax": 12,
+    "jawMorphStrength": 0.12,
+    "waveTurbulence": 0.35
+  },
+  "mouthVisemes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "X"
+  ],
+  "hasEyesBlink": true
+}

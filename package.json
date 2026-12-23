@@ -1,0 +1,22 @@
+{
+  "name": "syntheframe",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SyntheFrame — десктопна студія автоматизованого виробництва 2D-мультсеріалів (9:16)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:sidecar": "bun --cwd apps/sidecar dev",
+    "dev:desktop": "bun --cwd apps/desktop dev",
+    "tauri": "bun --cwd apps/desktop tauri",
+    "build": "bun --cwd packages/dsl typecheck && bun --cwd apps/sidecar typecheck && bun --cwd apps/desktop build",
+    "typecheck": "bun --cwd packages/dsl typecheck && bun --cwd apps/sidecar typecheck && bun --cwd apps/desktop typecheck",
+    "test": "bun test packages/dsl/tests apps/sidecar/tests"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.4",
+    "typescript": "^5.8.2"
+  }
+}

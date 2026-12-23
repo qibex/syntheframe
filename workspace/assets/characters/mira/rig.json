@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "id": "mira",
+  "nameUk": "Міра",
+  "fileName": "rig.json",
+  "format": "png",
+  "archetype": "human",
+  "ttsVoice": "uk-UA-PolinaNeural",
+  "viewBox": {
+    "width": 200,
+    "height": 300
+  },
+  "palette": {
+    "primary": "#00B8D4",
+    "secondary": "#1E2022",
+    "skin": "#D9B9A3",
+    "accent": "#FF3B5C",
+    "hair": "#1E1A18"
+  },
+  "layers": [
+    {
+      "id": "leg_left_upper",
+      "labelUk": "Ліве стегно",
+      "kind": "png",
+      "parent": "torso",
+      "zIndex": 6,
+      "pivot": {
+        "x": 78,
+        "y": 167
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/leg_left_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "leg_left_lower",
+      "labelUk": "Ліва гомілка (коліно)",
+      "kind": "png",
+      "parent": "leg_left_upper",
+      "zIndex": 6,
+      "pivot": {
+        "x": 81,
+        "y": 227
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/leg_left_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "foot_left",
+      "labelUk": "Ліва стопа",
+      "kind": "png",
+      "parent": "leg_left_lower",
+      "zIndex": 6,
+      "pivot": {
+        "x": 76,
+        "y": 267
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/foot_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "leg_right_upper",
+      "labelUk": "Праве стегно",
+      "kind": "png",
+      "parent": "torso",
+      "zIndex": 7,
+      "pivot": {
+        "x": 122,
+        "y": 167
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/leg_right_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "leg_right_lower",
+      "labelUk": "Права гомілка (коліно)",
+      "kind": "png",
+      "parent": "leg_right_upper",
+      "zIndex": 7,
+      "pivot": {
+        "x": 119,
+        "y": 227
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/leg_right_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "foot_right",
+      "labelUk": "Права стопа",
+      "kind": "png",
+      "parent": "leg_right_lower",
+      "zIndex": 7,
+      "pivot": {
+        "x": 124,
+        "y": 267
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/foot_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_left_upper",
+      "labelUk": "Ліве плече",
+      "kind": "png",
+      "parent": "torso",
+      "zIndex": 8,
+      "pivot": {
+        "x": 72,
+        "y": 87
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/arm_left_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_left_lower",
+      "labelUk": "Ліве передпліччя (лікоть)",
+      "kind": "png",
+      "parent": "arm_left_upper",
+      "zIndex": 8,
+      "pivot": {
+        "x": 60,
+        "y": 123
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/arm_left_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "hand_left",
+      "labelUk": "Ліва кисть",
+      "kind": "png",
+      "parent": "arm_left_lower",
+      "zIndex": 8,
+      "pivot": {
+        "x": 56,
+        "y": 153
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/hand_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "fingers_left",
+      "labelUk": "Пальці лівої руки",
+      "kind": "png",
+      "parent": "hand_left",
+      "zIndex": 8,
+      "pivot": {
+        "x": 55,
+        "y": 165
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/fingers_left.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "torso",
+      "labelUk": "Торс (основа скелету)",
+      "kind": "png",
+      "parent": null,
+      "zIndex": 10,
+      "pivot": {
+        "x": 100,
+        "y": 162
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/torso_core.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "head_base",
+      "labelUk": "Голова (шия + міміка)",
+      "kind": "png",
+      "parent": "torso",
+      "zIndex": 12,
+      "pivot": {
+        "x": 100,
+        "y": 80
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/head/head_base.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true,
+      "spring": {
+        "lagSec": 0.07,
+        "damping": 0.7,
+        "maxAngle": 12
+      }
+    },
+    {
+      "id": "arm_right_upper",
+      "labelUk": "Праве плече",
+      "kind": "png",
+      "parent": "torso",
+      "zIndex": 21,
+      "pivot": {
+        "x": 128,
+        "y": 87
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/arm_right_upper.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "arm_right_lower",
+      "labelUk": "Праве передпліччя (лікоть)",
+      "kind": "png",
+      "parent": "arm_right_upper",
+      "zIndex": 21,
+      "pivot": {
+        "x": 140,
+        "y": 123
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/arm_right_lower.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "hand_right",
+      "labelUk": "Права кисть",
+      "kind": "png",
+      "parent": "arm_right_lower",
+      "zIndex": 22,
+      "pivot": {
+        "x": 144,
+        "y": 153
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/hand_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "fingers_right",
+      "labelUk": "Пальці правої руки",
+      "kind": "png",
+      "parent": "hand_right",
+      "zIndex": 22,
+      "pivot": {
+        "x": 145,
+        "y": 165
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/fingers_right.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "eyes",
+      "labelUk": "Очі (9 емоцій + blink)",
+      "kind": "png",
+      "parent": "head_base",
+      "zIndex": 14,
+      "pivot": {
+        "x": 100,
+        "y": 56
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/head/eyes/eyes_idle.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    },
+    {
+      "id": "mouth",
+      "labelUk": "Рот (9 візем Rhubarb A–X)",
+      "kind": "png",
+      "parent": "head_base",
+      "zIndex": 15,
+      "pivot": {
+        "x": 100,
+        "y": 68
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "src": "/api/media/assets/characters/mira/head/mouth/mouth_X.png",
+      "place": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 300
+      },
+      "visible": true
+    }
+  ],
+  "mouthVisemes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "X"
+  ],
+  "hasEyesBlink": true,
+  "deform": {
+    "enabled": true,
+    "squashStrength": 0.13,
+    "motionSkewMax": 8.0,
+    "jawMorphStrength": 0.1,
+    "waveTurbulence": 0.0
+  },
+  "mimicry": {
+    "proceduralFallback": false,
+    "placement": {
+      "head": {
+        "mode": "full_canvas"
+      },
+      "brows": {
+        "mode": "full_canvas"
+      },
+      "eyes": {
+        "mode": "full_canvas"
+      },
+      "mouth": {
+        "mode": "full_canvas"
+      },
+      "fx": {
+        "mode": "full_canvas"
+      }
+    },
+    "eyesByEmotion": {
+      "calm": "/api/media/assets/characters/mira/head/eyes/eyes_calm.png",
+      "idle": "/api/media/assets/characters/mira/head/eyes/eyes_idle.png",
+      "tired": "/api/media/assets/characters/mira/head/eyes/eyes_tired.png",
+      "joy": "/api/media/assets/characters/mira/head/eyes/eyes_joy.png",
+      "angry": "/api/media/assets/characters/mira/head/eyes/eyes_angry.png",
+      "smug": "/api/media/assets/characters/mira/head/eyes/eyes_smug.png",
+      "shock": "/api/media/assets/characters/mira/head/eyes/eyes_shock.png",
+      "manic": "/api/media/assets/characters/mira/head/eyes/eyes_manic.png",
+      "eye_roll": "/api/media/assets/characters/mira/head/eyes/eyes_eye_roll.png"
+    },
+    "browsByEmotion": {},
+    "blinkSrc": "/api/media/assets/characters/mira/head/eyes/eyes_blink.png",
+    "cheeksByEmotion": {},
+    "mouthByViseme": {
+      "A": "/api/media/assets/characters/mira/head/mouth/mouth_A.png",
+      "B": "/api/media/assets/characters/mira/head/mouth/mouth_B.png",
+      "C": "/api/media/assets/characters/mira/head/mouth/mouth_C.png",
+      "D": "/api/media/assets/characters/mira/head/mouth/mouth_D.png",
+      "E": "/api/media/assets/characters/mira/head/mouth/mouth_E.png",
+      "F": "/api/media/assets/characters/mira/head/mouth/mouth_F.png",
+      "G": "/api/media/assets/characters/mira/head/mouth/mouth_G.png",
+      "H": "/api/media/assets/characters/mira/head/mouth/mouth_H.png",
+      "X": "/api/media/assets/characters/mira/head/mouth/mouth_X.png"
+    },
+    "fxByKey": {
+      "anger": "/api/media/assets/characters/mira/head/fx/fx_anger.png",
+      "shock": "/api/media/assets/characters/mira/head/fx/fx_shock.png",
+      "sweat": "/api/media/assets/characters/mira/head/fx/fx_sweat.png"
+    }
+  }
+}

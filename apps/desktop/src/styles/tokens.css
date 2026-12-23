@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  /* Базові студійні поверхні (Apple-style dark studio) */
+  --color-canvas: #0A0A0C;
+  --color-background: #0A0A0C;
+  --color-on-background: #F5F5F7;
+
+  --color-surface: #141418;
+  --color-surface-card: #141418;
+  --color-surface-elevated: #1C1C22;
+  --color-surface-hover: #26262E;
+  --color-on-surface: #F5F5F7;
+  --color-on-surface-variant: #98989F;
+
+  /* Акценти та контури */
+  --color-primary: #3E90FF;
+  --color-on-primary: #001E43;
+  --color-primary-container: #003064;
+  --color-on-primary-container: #D6E3FF;
+
+  --color-secondary: #8EACE3;
+  --color-on-secondary: #083060;
+  --color-secondary-container: #1E293B;
+  --color-on-secondary-container: #D6E3FF;
+
+  --color-outline: #525258;
+  --color-outline-variant: #25252B;
+
+  /* Семантичні статуси */
+  --color-success: #30D158;
+  --color-on-success: #042810;
+  --color-success-container: #0F291A;
+  --color-on-success-container: #86EFAC;
+
+  --color-warning: #FFB340;
+  --color-warning-container: #2B1E0E;
+
+  --color-error: #FF6961;
+  --color-on-error: #2D0808;
+  --color-error-container: #2D1416;
+
+  /* Емоції реплік */
+  --color-emotion-calm: #98989F;
+  --color-emotion-calm-bg: #1A222D;
+  --color-emotion-joy: #4ADE80;
+  --color-emotion-joy-bg: #132A1C;
+  --color-emotion-angry: #FF6961;
+  --color-emotion-angry-bg: #2D1416;
+  --color-emotion-smug: #FFB340;
+  --color-emotion-smug-bg: #2B1E0E;
+  --color-emotion-shock: #64D2FF;
+  --color-emotion-shock-bg: #0F2633;
+
+  /* Чіпи дій DSL та фіолетовий Custom Escape Hatch */
+  --color-action-chip-bg: #1E1E24;
+  --color-on-action-chip: #D4D4D8;
+  --color-custom-bg: #241833;
+  --color-custom-fg: #C084FC;
+
+  /* Кольори субтитрів */
+  --color-sub-yellow: #FACC15;
+  --color-sub-white: #FFFFFF;
+
+  /* Офлайн-типографіка (без зовнішніх CDN) */
+  --font-display: "Afacad Flux", -apple-system, BlinkMacSystemFont, "Inter", "Ubuntu", sans-serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Spline Sans Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Сітка відступів Stitch (4px/8px) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-page-margin: 20px;
+  --spacing-section: 32px;
+
+  /* Радіуси заокруглень */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+}
+
+:root {
+  color-scheme: dark;
+  --studio-glass-bg: rgba(16, 16, 20, 0.76);
+  --studio-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --transition-fast: 120ms ease-out;
+  --transition-surface: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-canvas);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #26262E transparent;
+  }
+}
+
+.studio-ambient {
+  background-image: radial-gradient(
+    ellipse 90% 50% at 50% -10%,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+}
+
+.studio-glass {
+  background-color: var(--studio-glass-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: var(--studio-specular);
+}
+
+.studio-card-specular {
+  box-shadow: var(--studio-specular);
+}
+
+.tabular-timecode {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

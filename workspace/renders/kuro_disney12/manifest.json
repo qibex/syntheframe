@@ -1,0 +1,3889 @@
+{
+  "totalDurationSec": 73.187,
+  "beats": [
+    {
+      "id": "d1",
+      "rule": "01 · 02  Стиснення й Антиципація",
+      "text": "Привіт! Я Куро. Зараз покажу дванадцять правил анімації Діснея. Перші два — стиснення, розтягування та антиципація!",
+      "e": "joy",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d1.wav",
+      "durationSec": 13.616,
+      "startSec": 0,
+      "endSec": 13.616,
+      "words": [
+        {
+          "word": "Привіт!",
+          "start": 0.05,
+          "end": 0.995
+        },
+        {
+          "word": "Я",
+          "start": 0.995,
+          "end": 1.13
+        },
+        {
+          "word": "Куро.",
+          "start": 1.13,
+          "end": 1.804
+        },
+        {
+          "word": "Зараз",
+          "start": 1.804,
+          "end": 2.479
+        },
+        {
+          "word": "покажу",
+          "start": 2.479,
+          "end": 3.289
+        },
+        {
+          "word": "дванадцять",
+          "start": 3.289,
+          "end": 4.639
+        },
+        {
+          "word": "правил",
+          "start": 4.639,
+          "end": 5.448
+        },
+        {
+          "word": "анімації",
+          "start": 5.448,
+          "end": 6.528
+        },
+        {
+          "word": "Діснея.",
+          "start": 6.528,
+          "end": 7.473
+        },
+        {
+          "word": "Перші",
+          "start": 7.473,
+          "end": 8.148
+        },
+        {
+          "word": "два",
+          "start": 8.148,
+          "end": 8.552
+        },
+        {
+          "word": "—",
+          "start": 8.552,
+          "end": 8.687
+        },
+        {
+          "word": "стиснення,",
+          "start": 8.687,
+          "end": 10.037
+        },
+        {
+          "word": "розтягування",
+          "start": 10.037,
+          "end": 11.656
+        },
+        {
+          "word": "та",
+          "start": 11.656,
+          "end": 11.926
+        },
+        {
+          "word": "антиципація!",
+          "start": 11.926,
+          "end": 13.546
+        }
+      ],
+      "visemes": [
+        {
+          "start": 0,
+          "end": 0.11,
+          "value": "A"
+        },
+        {
+          "start": 0.11,
+          "end": 0.22,
+          "value": "B"
+        },
+        {
+          "start": 0.22,
+          "end": 0.33,
+          "value": "D"
+        },
+        {
+          "start": 0.33,
+          "end": 0.44,
+          "value": "C"
+        },
+        {
+          "start": 0.44,
+          "end": 0.55,
+          "value": "E"
+        },
+        {
+          "start": 0.55,
+          "end": 0.66,
+          "value": "F"
+        },
+        {
+          "start": 0.66,
+          "end": 0.77,
+          "value": "B"
+        },
+        {
+          "start": 0.77,
+          "end": 0.88,
+          "value": "G"
+        },
+        {
+          "start": 0.88,
+          "end": 0.99,
+          "value": "H"
+        },
+        {
+          "start": 0.99,
+          "end": 1.1,
+          "value": "X"
+        },
+        {
+          "start": 1.1,
+          "end": 1.21,
+          "value": "A"
+        },
+        {
+          "start": 1.21,
+          "end": 1.32,
+          "value": "B"
+        },
+        {
+          "start": 1.32,
+          "end": 1.43,
+          "value": "D"
+        },
+        {
+          "start": 1.43,
+          "end": 1.54,
+          "value": "C"
+        },
+        {
+          "start": 1.54,
+          "end": 1.65,
+          "value": "E"
+        },
+        {
+          "start": 1.65,
+          "end": 1.76,
+          "value": "F"
+        },
+        {
+          "start": 1.76,
+          "end": 1.87,
+          "value": "B"
+        },
+        {
+          "start": 1.87,
+          "end": 1.98,
+          "value": "G"
+        },
+        {
+          "start": 1.98,
+          "end": 2.09,
+          "value": "H"
+        },
+        {
+          "start": 2.09,
+          "end": 2.2,
+          "value": "X"
+        },
+        {
+          "start": 2.2,
+          "end": 2.31,
+          "value": "A"
+        },
+        {
+          "start": 2.31,
+          "end": 2.42,
+          "value": "B"
+        },
+        {
+          "start": 2.42,
+          "end": 2.53,
+          "value": "D"
+        },
+        {
+          "start": 2.53,
+          "end": 2.64,
+          "value": "C"
+        },
+        {
+          "start": 2.64,
+          "end": 2.75,
+          "value": "E"
+        },
+        {
+          "start": 2.75,
+          "end": 2.86,
+          "value": "F"
+        },
+        {
+          "start": 2.86,
+          "end": 2.97,
+          "value": "B"
+        },
+        {
+          "start": 2.97,
+          "end": 3.08,
+          "value": "G"
+        },
+        {
+          "start": 3.08,
+          "end": 3.19,
+          "value": "H"
+        },
+        {
+          "start": 3.19,
+          "end": 3.3,
+          "value": "X"
+        },
+        {
+          "start": 3.3,
+          "end": 3.41,
+          "value": "A"
+        },
+        {
+          "start": 3.41,
+          "end": 3.52,
+          "value": "B"
+        },
+        {
+          "start": 3.52,
+          "end": 3.63,
+          "value": "D"
+        },
+        {
+          "start": 3.63,
+          "end": 3.74,
+          "value": "C"
+        },
+        {
+          "start": 3.74,
+          "end": 3.85,
+          "value": "E"
+        },
+        {
+          "start": 3.85,
+          "end": 3.96,
+          "value": "F"
+        },
+        {
+          "start": 3.96,
+          "end": 4.07,
+          "value": "B"
+        },
+        {
+          "start": 4.07,
+          "end": 4.18,
+          "value": "G"
+        },
+        {
+          "start": 4.18,
+          "end": 4.29,
+          "value": "H"
+        },
+        {
+          "start": 4.29,
+          "end": 4.4,
+          "value": "X"
+        },
+        {
+          "start": 4.4,
+          "end": 4.51,
+          "value": "A"
+        },
+        {
+          "start": 4.51,
+          "end": 4.62,
+          "value": "B"
+        },
+        {
+          "start": 4.62,
+          "end": 4.73,
+          "value": "D"
+        },
+        {
+          "start": 4.73,
+          "end": 4.84,
+          "value": "C"
+        },
+        {
+          "start": 4.84,
+          "end": 4.95,
+          "value": "E"
+        },
+        {
+          "start": 4.95,
+          "end": 5.06,
+          "value": "F"
+        },
+        {
+          "start": 5.06,
+          "end": 5.17,
+          "value": "B"
+        },
+        {
+          "start": 5.17,
+          "end": 5.28,
+          "value": "G"
+        },
+        {
+          "start": 5.28,
+          "end": 5.39,
+          "value": "H"
+        },
+        {
+          "start": 5.39,
+          "end": 5.5,
+          "value": "X"
+        },
+        {
+          "start": 5.5,
+          "end": 5.61,
+          "value": "A"
+        },
+        {
+          "start": 5.61,
+          "end": 5.72,
+          "value": "B"
+        },
+        {
+          "start": 5.72,
+          "end": 5.83,
+          "value": "D"
+        },
+        {
+          "start": 5.83,
+          "end": 5.94,
+          "value": "C"
+        },
+        {
+          "start": 5.94,
+          "end": 6.05,
+          "value": "E"
+        },
+        {
+          "start": 6.05,
+          "end": 6.16,
+          "value": "F"
+        },
+        {
+          "start": 6.16,
+          "end": 6.27,
+          "value": "B"
+        },
+        {
+          "start": 6.27,
+          "end": 6.38,
+          "value": "G"
+        },
+        {
+          "start": 6.38,
+          "end": 6.49,
+          "value": "H"
+        },
+        {
+          "start": 6.49,
+          "end": 6.6,
+          "value": "X"
+        },
+        {
+          "start": 6.6,
+          "end": 6.71,
+          "value": "A"
+        },
+        {
+          "start": 6.71,
+          "end": 6.82,
+          "value": "B"
+        },
+        {
+          "start": 6.82,
+          "end": 6.93,
+          "value": "D"
+        },
+        {
+          "start": 6.93,
+          "end": 7.04,
+          "value": "C"
+        },
+        {
+          "start": 7.04,
+          "end": 7.15,
+          "value": "E"
+        },
+        {
+          "start": 7.15,
+          "end": 7.26,
+          "value": "F"
+        },
+        {
+          "start": 7.26,
+          "end": 7.37,
+          "value": "B"
+        },
+        {
+          "start": 7.37,
+          "end": 7.48,
+          "value": "G"
+        },
+        {
+          "start": 7.48,
+          "end": 7.59,
+          "value": "H"
+        },
+        {
+          "start": 7.59,
+          "end": 7.7,
+          "value": "X"
+        },
+        {
+          "start": 7.7,
+          "end": 7.81,
+          "value": "A"
+        },
+        {
+          "start": 7.81,
+          "end": 7.92,
+          "value": "B"
+        },
+        {
+          "start": 7.92,
+          "end": 8.03,
+          "value": "D"
+        },
+        {
+          "start": 8.03,
+          "end": 8.14,
+          "value": "C"
+        },
+        {
+          "start": 8.14,
+          "end": 8.25,
+          "value": "E"
+        },
+        {
+          "start": 8.25,
+          "end": 8.36,
+          "value": "F"
+        },
+        {
+          "start": 8.36,
+          "end": 8.47,
+          "value": "B"
+        },
+        {
+          "start": 8.47,
+          "end": 8.58,
+          "value": "G"
+        },
+        {
+          "start": 8.58,
+          "end": 8.69,
+          "value": "H"
+        },
+        {
+          "start": 8.69,
+          "end": 8.8,
+          "value": "X"
+        },
+        {
+          "start": 8.8,
+          "end": 8.91,
+          "value": "A"
+        },
+        {
+          "start": 8.91,
+          "end": 9.02,
+          "value": "B"
+        },
+        {
+          "start": 9.02,
+          "end": 9.13,
+          "value": "D"
+        },
+        {
+          "start": 9.13,
+          "end": 9.24,
+          "value": "C"
+        },
+        {
+          "start": 9.24,
+          "end": 9.35,
+          "value": "E"
+        },
+        {
+          "start": 9.35,
+          "end": 9.46,
+          "value": "F"
+        },
+        {
+          "start": 9.46,
+          "end": 9.57,
+          "value": "B"
+        },
+        {
+          "start": 9.57,
+          "end": 9.68,
+          "value": "G"
+        },
+        {
+          "start": 9.68,
+          "end": 9.79,
+          "value": "H"
+        },
+        {
+          "start": 9.79,
+          "end": 9.9,
+          "value": "X"
+        },
+        {
+          "start": 9.9,
+          "end": 10.01,
+          "value": "A"
+        },
+        {
+          "start": 10.01,
+          "end": 10.12,
+          "value": "B"
+        },
+        {
+          "start": 10.12,
+          "end": 10.23,
+          "value": "D"
+        },
+        {
+          "start": 10.23,
+          "end": 10.34,
+          "value": "C"
+        },
+        {
+          "start": 10.34,
+          "end": 10.45,
+          "value": "E"
+        },
+        {
+          "start": 10.45,
+          "end": 10.56,
+          "value": "F"
+        },
+        {
+          "start": 10.56,
+          "end": 10.67,
+          "value": "B"
+        },
+        {
+          "start": 10.67,
+          "end": 10.78,
+          "value": "G"
+        },
+        {
+          "start": 10.78,
+          "end": 10.89,
+          "value": "H"
+        },
+        {
+          "start": 10.89,
+          "end": 11,
+          "value": "X"
+        },
+        {
+          "start": 11,
+          "end": 11.11,
+          "value": "A"
+        },
+        {
+          "start": 11.11,
+          "end": 11.22,
+          "value": "B"
+        },
+        {
+          "start": 11.22,
+          "end": 11.33,
+          "value": "D"
+        },
+        {
+          "start": 11.33,
+          "end": 11.44,
+          "value": "C"
+        },
+        {
+          "start": 11.44,
+          "end": 11.55,
+          "value": "E"
+        },
+        {
+          "start": 11.55,
+          "end": 11.66,
+          "value": "F"
+        },
+        {
+          "start": 11.66,
+          "end": 11.77,
+          "value": "B"
+        },
+        {
+          "start": 11.77,
+          "end": 11.88,
+          "value": "G"
+        },
+        {
+          "start": 11.88,
+          "end": 11.99,
+          "value": "H"
+        },
+        {
+          "start": 11.99,
+          "end": 12.1,
+          "value": "X"
+        },
+        {
+          "start": 12.1,
+          "end": 12.21,
+          "value": "A"
+        },
+        {
+          "start": 12.21,
+          "end": 12.32,
+          "value": "B"
+        },
+        {
+          "start": 12.32,
+          "end": 12.43,
+          "value": "D"
+        },
+        {
+          "start": 12.43,
+          "end": 12.54,
+          "value": "C"
+        },
+        {
+          "start": 12.54,
+          "end": 12.65,
+          "value": "E"
+        },
+        {
+          "start": 12.65,
+          "end": 12.76,
+          "value": "F"
+        },
+        {
+          "start": 12.76,
+          "end": 12.87,
+          "value": "B"
+        },
+        {
+          "start": 12.87,
+          "end": 12.98,
+          "value": "G"
+        },
+        {
+          "start": 12.98,
+          "end": 13.09,
+          "value": "H"
+        },
+        {
+          "start": 13.09,
+          "end": 13.2,
+          "value": "X"
+        },
+        {
+          "start": 13.2,
+          "end": 13.31,
+          "value": "A"
+        },
+        {
+          "start": 13.31,
+          "end": 13.42,
+          "value": "B"
+        },
+        {
+          "start": 13.42,
+          "end": 13.53,
+          "value": "D"
+        },
+        {
+          "start": 13.53,
+          "end": 13.616,
+          "value": "C"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "rule": "03 · 04  Стейджинг і Поключові пози",
+      "text": "Третє — постановка сцени, щоб погляд одразу читав дію. Четверте — чіткі ключові пози від кадру до кадру.",
+      "e": "calm",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d2.wav",
+      "durationSec": 11.615,
+      "startSec": 13.866,
+      "endSec": 25.481,
+      "words": [
+        {
+          "word": "Третє",
+          "start": 13.916,
+          "end": 14.577
+        },
+        {
+          "word": "—",
+          "start": 14.577,
+          "end": 14.709
+        },
+        {
+          "word": "постановка",
+          "start": 14.709,
+          "end": 16.03
+        },
+        {
+          "word": "сцени,",
+          "start": 16.03,
+          "end": 16.823
+        },
+        {
+          "word": "щоб",
+          "start": 16.823,
+          "end": 17.219
+        },
+        {
+          "word": "погляд",
+          "start": 17.219,
+          "end": 18.012
+        },
+        {
+          "word": "одразу",
+          "start": 18.012,
+          "end": 18.805
+        },
+        {
+          "word": "читав",
+          "start": 18.805,
+          "end": 19.465
+        },
+        {
+          "word": "дію.",
+          "start": 19.465,
+          "end": 19.994
+        },
+        {
+          "word": "Четверте",
+          "start": 19.994,
+          "end": 21.051
+        },
+        {
+          "word": "—",
+          "start": 21.051,
+          "end": 21.183
+        },
+        {
+          "word": "чіткі",
+          "start": 21.183,
+          "end": 21.844
+        },
+        {
+          "word": "ключові",
+          "start": 21.844,
+          "end": 22.769
+        },
+        {
+          "word": "пози",
+          "start": 22.769,
+          "end": 23.297
+        },
+        {
+          "word": "від",
+          "start": 23.297,
+          "end": 23.693
+        },
+        {
+          "word": "кадру",
+          "start": 23.693,
+          "end": 24.354
+        },
+        {
+          "word": "до",
+          "start": 24.354,
+          "end": 24.618
+        },
+        {
+          "word": "кадру.",
+          "start": 24.618,
+          "end": 25.411
+        }
+      ],
+      "visemes": [
+        {
+          "start": 13.866,
+          "end": 13.976,
+          "value": "A"
+        },
+        {
+          "start": 13.976,
+          "end": 14.086,
+          "value": "B"
+        },
+        {
+          "start": 14.086,
+          "end": 14.196,
+          "value": "D"
+        },
+        {
+          "start": 14.196,
+          "end": 14.306,
+          "value": "C"
+        },
+        {
+          "start": 14.306,
+          "end": 14.416,
+          "value": "E"
+        },
+        {
+          "start": 14.416,
+          "end": 14.526,
+          "value": "F"
+        },
+        {
+          "start": 14.526,
+          "end": 14.636,
+          "value": "B"
+        },
+        {
+          "start": 14.636,
+          "end": 14.746,
+          "value": "G"
+        },
+        {
+          "start": 14.746,
+          "end": 14.856,
+          "value": "H"
+        },
+        {
+          "start": 14.856,
+          "end": 14.966,
+          "value": "X"
+        },
+        {
+          "start": 14.966,
+          "end": 15.076,
+          "value": "A"
+        },
+        {
+          "start": 15.076,
+          "end": 15.186,
+          "value": "B"
+        },
+        {
+          "start": 15.186,
+          "end": 15.296,
+          "value": "D"
+        },
+        {
+          "start": 15.296,
+          "end": 15.406,
+          "value": "C"
+        },
+        {
+          "start": 15.406,
+          "end": 15.516,
+          "value": "E"
+        },
+        {
+          "start": 15.516,
+          "end": 15.626,
+          "value": "F"
+        },
+        {
+          "start": 15.626,
+          "end": 15.736,
+          "value": "B"
+        },
+        {
+          "start": 15.736,
+          "end": 15.846,
+          "value": "G"
+        },
+        {
+          "start": 15.846,
+          "end": 15.956,
+          "value": "H"
+        },
+        {
+          "start": 15.956,
+          "end": 16.066,
+          "value": "X"
+        },
+        {
+          "start": 16.066,
+          "end": 16.176,
+          "value": "A"
+        },
+        {
+          "start": 16.176,
+          "end": 16.286,
+          "value": "B"
+        },
+        {
+          "start": 16.286,
+          "end": 16.396,
+          "value": "D"
+        },
+        {
+          "start": 16.396,
+          "end": 16.506,
+          "value": "C"
+        },
+        {
+          "start": 16.506,
+          "end": 16.616,
+          "value": "E"
+        },
+        {
+          "start": 16.616,
+          "end": 16.726,
+          "value": "F"
+        },
+        {
+          "start": 16.726,
+          "end": 16.836,
+          "value": "B"
+        },
+        {
+          "start": 16.836,
+          "end": 16.946,
+          "value": "G"
+        },
+        {
+          "start": 16.946,
+          "end": 17.056,
+          "value": "H"
+        },
+        {
+          "start": 17.056,
+          "end": 17.166,
+          "value": "X"
+        },
+        {
+          "start": 17.166,
+          "end": 17.276,
+          "value": "A"
+        },
+        {
+          "start": 17.276,
+          "end": 17.386,
+          "value": "B"
+        },
+        {
+          "start": 17.386,
+          "end": 17.496,
+          "value": "D"
+        },
+        {
+          "start": 17.496,
+          "end": 17.606,
+          "value": "C"
+        },
+        {
+          "start": 17.606,
+          "end": 17.716,
+          "value": "E"
+        },
+        {
+          "start": 17.716,
+          "end": 17.826,
+          "value": "F"
+        },
+        {
+          "start": 17.826,
+          "end": 17.936,
+          "value": "B"
+        },
+        {
+          "start": 17.936,
+          "end": 18.046,
+          "value": "G"
+        },
+        {
+          "start": 18.046,
+          "end": 18.156,
+          "value": "H"
+        },
+        {
+          "start": 18.156,
+          "end": 18.266,
+          "value": "X"
+        },
+        {
+          "start": 18.266,
+          "end": 18.376,
+          "value": "A"
+        },
+        {
+          "start": 18.376,
+          "end": 18.486,
+          "value": "B"
+        },
+        {
+          "start": 18.486,
+          "end": 18.596,
+          "value": "D"
+        },
+        {
+          "start": 18.596,
+          "end": 18.706,
+          "value": "C"
+        },
+        {
+          "start": 18.706,
+          "end": 18.816,
+          "value": "E"
+        },
+        {
+          "start": 18.816,
+          "end": 18.926,
+          "value": "F"
+        },
+        {
+          "start": 18.926,
+          "end": 19.036,
+          "value": "B"
+        },
+        {
+          "start": 19.036,
+          "end": 19.146,
+          "value": "G"
+        },
+        {
+          "start": 19.146,
+          "end": 19.256,
+          "value": "H"
+        },
+        {
+          "start": 19.256,
+          "end": 19.366,
+          "value": "X"
+        },
+        {
+          "start": 19.366,
+          "end": 19.476,
+          "value": "A"
+        },
+        {
+          "start": 19.476,
+          "end": 19.586,
+          "value": "B"
+        },
+        {
+          "start": 19.586,
+          "end": 19.696,
+          "value": "D"
+        },
+        {
+          "start": 19.696,
+          "end": 19.806,
+          "value": "C"
+        },
+        {
+          "start": 19.806,
+          "end": 19.916,
+          "value": "E"
+        },
+        {
+          "start": 19.916,
+          "end": 20.026,
+          "value": "F"
+        },
+        {
+          "start": 20.026,
+          "end": 20.136,
+          "value": "B"
+        },
+        {
+          "start": 20.136,
+          "end": 20.246,
+          "value": "G"
+        },
+        {
+          "start": 20.246,
+          "end": 20.356,
+          "value": "H"
+        },
+        {
+          "start": 20.356,
+          "end": 20.466,
+          "value": "X"
+        },
+        {
+          "start": 20.466,
+          "end": 20.576,
+          "value": "A"
+        },
+        {
+          "start": 20.576,
+          "end": 20.686,
+          "value": "B"
+        },
+        {
+          "start": 20.686,
+          "end": 20.796,
+          "value": "D"
+        },
+        {
+          "start": 20.796,
+          "end": 20.906,
+          "value": "C"
+        },
+        {
+          "start": 20.906,
+          "end": 21.016,
+          "value": "E"
+        },
+        {
+          "start": 21.016,
+          "end": 21.126,
+          "value": "F"
+        },
+        {
+          "start": 21.126,
+          "end": 21.236,
+          "value": "B"
+        },
+        {
+          "start": 21.236,
+          "end": 21.346,
+          "value": "G"
+        },
+        {
+          "start": 21.346,
+          "end": 21.456,
+          "value": "H"
+        },
+        {
+          "start": 21.456,
+          "end": 21.566,
+          "value": "X"
+        },
+        {
+          "start": 21.566,
+          "end": 21.676,
+          "value": "A"
+        },
+        {
+          "start": 21.676,
+          "end": 21.786,
+          "value": "B"
+        },
+        {
+          "start": 21.786,
+          "end": 21.896,
+          "value": "D"
+        },
+        {
+          "start": 21.896,
+          "end": 22.006,
+          "value": "C"
+        },
+        {
+          "start": 22.006,
+          "end": 22.116,
+          "value": "E"
+        },
+        {
+          "start": 22.116,
+          "end": 22.226,
+          "value": "F"
+        },
+        {
+          "start": 22.226,
+          "end": 22.336,
+          "value": "B"
+        },
+        {
+          "start": 22.336,
+          "end": 22.446,
+          "value": "G"
+        },
+        {
+          "start": 22.446,
+          "end": 22.556,
+          "value": "H"
+        },
+        {
+          "start": 22.556,
+          "end": 22.666,
+          "value": "X"
+        },
+        {
+          "start": 22.666,
+          "end": 22.776,
+          "value": "A"
+        },
+        {
+          "start": 22.776,
+          "end": 22.886,
+          "value": "B"
+        },
+        {
+          "start": 22.886,
+          "end": 22.996,
+          "value": "D"
+        },
+        {
+          "start": 22.996,
+          "end": 23.106,
+          "value": "C"
+        },
+        {
+          "start": 23.106,
+          "end": 23.216,
+          "value": "E"
+        },
+        {
+          "start": 23.216,
+          "end": 23.326,
+          "value": "F"
+        },
+        {
+          "start": 23.326,
+          "end": 23.436,
+          "value": "B"
+        },
+        {
+          "start": 23.436,
+          "end": 23.546,
+          "value": "G"
+        },
+        {
+          "start": 23.546,
+          "end": 23.656,
+          "value": "H"
+        },
+        {
+          "start": 23.656,
+          "end": 23.766,
+          "value": "X"
+        },
+        {
+          "start": 23.766,
+          "end": 23.876,
+          "value": "A"
+        },
+        {
+          "start": 23.876,
+          "end": 23.986,
+          "value": "B"
+        },
+        {
+          "start": 23.986,
+          "end": 24.096,
+          "value": "D"
+        },
+        {
+          "start": 24.096,
+          "end": 24.206,
+          "value": "C"
+        },
+        {
+          "start": 24.206,
+          "end": 24.316,
+          "value": "E"
+        },
+        {
+          "start": 24.316,
+          "end": 24.426,
+          "value": "F"
+        },
+        {
+          "start": 24.426,
+          "end": 24.536,
+          "value": "B"
+        },
+        {
+          "start": 24.536,
+          "end": 24.646,
+          "value": "G"
+        },
+        {
+          "start": 24.646,
+          "end": 24.756,
+          "value": "H"
+        },
+        {
+          "start": 24.756,
+          "end": 24.866,
+          "value": "X"
+        },
+        {
+          "start": 24.866,
+          "end": 24.976,
+          "value": "A"
+        },
+        {
+          "start": 24.976,
+          "end": 25.086,
+          "value": "B"
+        },
+        {
+          "start": 25.086,
+          "end": 25.196,
+          "value": "D"
+        },
+        {
+          "start": 25.196,
+          "end": 25.306,
+          "value": "C"
+        },
+        {
+          "start": 25.306,
+          "end": 25.416,
+          "value": "E"
+        },
+        {
+          "start": 25.416,
+          "end": 25.481,
+          "value": "F"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "rule": "05 · 06  Інерція та Плавний Ізінг",
+      "text": "П'яте — доведення руху та інерція волосся й худі. Шосте — плавний вхід та вихід без різких ривків.",
+      "e": "smug",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d3.wav",
+      "durationSec": 10.687,
+      "startSec": 25.731,
+      "endSec": 36.418,
+      "words": [
+        {
+          "word": "П'яте",
+          "start": 25.781,
+          "end": 26.433
+        },
+        {
+          "word": "—",
+          "start": 26.433,
+          "end": 26.564
+        },
+        {
+          "word": "доведення",
+          "start": 26.564,
+          "end": 27.738
+        },
+        {
+          "word": "руху",
+          "start": 27.738,
+          "end": 28.26
+        },
+        {
+          "word": "та",
+          "start": 28.26,
+          "end": 28.52
+        },
+        {
+          "word": "інерція",
+          "start": 28.52,
+          "end": 29.434
+        },
+        {
+          "word": "волосся",
+          "start": 29.434,
+          "end": 30.347
+        },
+        {
+          "word": "й",
+          "start": 30.347,
+          "end": 30.477
+        },
+        {
+          "word": "худі.",
+          "start": 30.477,
+          "end": 31.129
+        },
+        {
+          "word": "Шосте",
+          "start": 31.129,
+          "end": 31.782
+        },
+        {
+          "word": "—",
+          "start": 31.782,
+          "end": 31.912
+        },
+        {
+          "word": "плавний",
+          "start": 31.912,
+          "end": 32.825
+        },
+        {
+          "word": "вхід",
+          "start": 32.825,
+          "end": 33.347
+        },
+        {
+          "word": "та",
+          "start": 33.347,
+          "end": 33.608
+        },
+        {
+          "word": "вихід",
+          "start": 33.608,
+          "end": 34.26
+        },
+        {
+          "word": "без",
+          "start": 34.26,
+          "end": 34.652
+        },
+        {
+          "word": "різких",
+          "start": 34.652,
+          "end": 35.434
+        },
+        {
+          "word": "ривків.",
+          "start": 35.434,
+          "end": 36.348
+        }
+      ],
+      "visemes": [
+        {
+          "start": 25.731,
+          "end": 25.841,
+          "value": "A"
+        },
+        {
+          "start": 25.841,
+          "end": 25.951,
+          "value": "B"
+        },
+        {
+          "start": 25.951,
+          "end": 26.061,
+          "value": "D"
+        },
+        {
+          "start": 26.061,
+          "end": 26.171,
+          "value": "C"
+        },
+        {
+          "start": 26.171,
+          "end": 26.281,
+          "value": "E"
+        },
+        {
+          "start": 26.281,
+          "end": 26.391,
+          "value": "F"
+        },
+        {
+          "start": 26.391,
+          "end": 26.501,
+          "value": "B"
+        },
+        {
+          "start": 26.501,
+          "end": 26.611,
+          "value": "G"
+        },
+        {
+          "start": 26.611,
+          "end": 26.721,
+          "value": "H"
+        },
+        {
+          "start": 26.721,
+          "end": 26.831,
+          "value": "X"
+        },
+        {
+          "start": 26.831,
+          "end": 26.941,
+          "value": "A"
+        },
+        {
+          "start": 26.941,
+          "end": 27.051,
+          "value": "B"
+        },
+        {
+          "start": 27.051,
+          "end": 27.161,
+          "value": "D"
+        },
+        {
+          "start": 27.161,
+          "end": 27.271,
+          "value": "C"
+        },
+        {
+          "start": 27.271,
+          "end": 27.381,
+          "value": "E"
+        },
+        {
+          "start": 27.381,
+          "end": 27.491,
+          "value": "F"
+        },
+        {
+          "start": 27.491,
+          "end": 27.601,
+          "value": "B"
+        },
+        {
+          "start": 27.601,
+          "end": 27.711,
+          "value": "G"
+        },
+        {
+          "start": 27.711,
+          "end": 27.821,
+          "value": "H"
+        },
+        {
+          "start": 27.821,
+          "end": 27.931,
+          "value": "X"
+        },
+        {
+          "start": 27.931,
+          "end": 28.041,
+          "value": "A"
+        },
+        {
+          "start": 28.041,
+          "end": 28.151,
+          "value": "B"
+        },
+        {
+          "start": 28.151,
+          "end": 28.261,
+          "value": "D"
+        },
+        {
+          "start": 28.261,
+          "end": 28.371,
+          "value": "C"
+        },
+        {
+          "start": 28.371,
+          "end": 28.481,
+          "value": "E"
+        },
+        {
+          "start": 28.481,
+          "end": 28.591,
+          "value": "F"
+        },
+        {
+          "start": 28.591,
+          "end": 28.701,
+          "value": "B"
+        },
+        {
+          "start": 28.701,
+          "end": 28.811,
+          "value": "G"
+        },
+        {
+          "start": 28.811,
+          "end": 28.921,
+          "value": "H"
+        },
+        {
+          "start": 28.921,
+          "end": 29.031,
+          "value": "X"
+        },
+        {
+          "start": 29.031,
+          "end": 29.141,
+          "value": "A"
+        },
+        {
+          "start": 29.141,
+          "end": 29.251,
+          "value": "B"
+        },
+        {
+          "start": 29.251,
+          "end": 29.361,
+          "value": "D"
+        },
+        {
+          "start": 29.361,
+          "end": 29.471,
+          "value": "C"
+        },
+        {
+          "start": 29.471,
+          "end": 29.581,
+          "value": "E"
+        },
+        {
+          "start": 29.581,
+          "end": 29.691,
+          "value": "F"
+        },
+        {
+          "start": 29.691,
+          "end": 29.801,
+          "value": "B"
+        },
+        {
+          "start": 29.801,
+          "end": 29.911,
+          "value": "G"
+        },
+        {
+          "start": 29.911,
+          "end": 30.021,
+          "value": "H"
+        },
+        {
+          "start": 30.021,
+          "end": 30.131,
+          "value": "X"
+        },
+        {
+          "start": 30.131,
+          "end": 30.241,
+          "value": "A"
+        },
+        {
+          "start": 30.241,
+          "end": 30.351,
+          "value": "B"
+        },
+        {
+          "start": 30.351,
+          "end": 30.461,
+          "value": "D"
+        },
+        {
+          "start": 30.461,
+          "end": 30.571,
+          "value": "C"
+        },
+        {
+          "start": 30.571,
+          "end": 30.681,
+          "value": "E"
+        },
+        {
+          "start": 30.681,
+          "end": 30.791,
+          "value": "F"
+        },
+        {
+          "start": 30.791,
+          "end": 30.901,
+          "value": "B"
+        },
+        {
+          "start": 30.901,
+          "end": 31.011,
+          "value": "G"
+        },
+        {
+          "start": 31.011,
+          "end": 31.121,
+          "value": "H"
+        },
+        {
+          "start": 31.121,
+          "end": 31.231,
+          "value": "X"
+        },
+        {
+          "start": 31.231,
+          "end": 31.341,
+          "value": "A"
+        },
+        {
+          "start": 31.341,
+          "end": 31.451,
+          "value": "B"
+        },
+        {
+          "start": 31.451,
+          "end": 31.561,
+          "value": "D"
+        },
+        {
+          "start": 31.561,
+          "end": 31.671,
+          "value": "C"
+        },
+        {
+          "start": 31.671,
+          "end": 31.781,
+          "value": "E"
+        },
+        {
+          "start": 31.781,
+          "end": 31.891,
+          "value": "F"
+        },
+        {
+          "start": 31.891,
+          "end": 32.001,
+          "value": "B"
+        },
+        {
+          "start": 32.001,
+          "end": 32.111,
+          "value": "G"
+        },
+        {
+          "start": 32.111,
+          "end": 32.221,
+          "value": "H"
+        },
+        {
+          "start": 32.221,
+          "end": 32.331,
+          "value": "X"
+        },
+        {
+          "start": 32.331,
+          "end": 32.441,
+          "value": "A"
+        },
+        {
+          "start": 32.441,
+          "end": 32.551,
+          "value": "B"
+        },
+        {
+          "start": 32.551,
+          "end": 32.661,
+          "value": "D"
+        },
+        {
+          "start": 32.661,
+          "end": 32.771,
+          "value": "C"
+        },
+        {
+          "start": 32.771,
+          "end": 32.881,
+          "value": "E"
+        },
+        {
+          "start": 32.881,
+          "end": 32.991,
+          "value": "F"
+        },
+        {
+          "start": 32.991,
+          "end": 33.101,
+          "value": "B"
+        },
+        {
+          "start": 33.101,
+          "end": 33.211,
+          "value": "G"
+        },
+        {
+          "start": 33.211,
+          "end": 33.321,
+          "value": "H"
+        },
+        {
+          "start": 33.321,
+          "end": 33.431,
+          "value": "X"
+        },
+        {
+          "start": 33.431,
+          "end": 33.541,
+          "value": "A"
+        },
+        {
+          "start": 33.541,
+          "end": 33.651,
+          "value": "B"
+        },
+        {
+          "start": 33.651,
+          "end": 33.761,
+          "value": "D"
+        },
+        {
+          "start": 33.761,
+          "end": 33.871,
+          "value": "C"
+        },
+        {
+          "start": 33.871,
+          "end": 33.981,
+          "value": "E"
+        },
+        {
+          "start": 33.981,
+          "end": 34.091,
+          "value": "F"
+        },
+        {
+          "start": 34.091,
+          "end": 34.201,
+          "value": "B"
+        },
+        {
+          "start": 34.201,
+          "end": 34.311,
+          "value": "G"
+        },
+        {
+          "start": 34.311,
+          "end": 34.421,
+          "value": "H"
+        },
+        {
+          "start": 34.421,
+          "end": 34.531,
+          "value": "X"
+        },
+        {
+          "start": 34.531,
+          "end": 34.641,
+          "value": "A"
+        },
+        {
+          "start": 34.641,
+          "end": 34.751,
+          "value": "B"
+        },
+        {
+          "start": 34.751,
+          "end": 34.861,
+          "value": "D"
+        },
+        {
+          "start": 34.861,
+          "end": 34.971,
+          "value": "C"
+        },
+        {
+          "start": 34.971,
+          "end": 35.081,
+          "value": "E"
+        },
+        {
+          "start": 35.081,
+          "end": 35.191,
+          "value": "F"
+        },
+        {
+          "start": 35.191,
+          "end": 35.301,
+          "value": "B"
+        },
+        {
+          "start": 35.301,
+          "end": 35.411,
+          "value": "G"
+        },
+        {
+          "start": 35.411,
+          "end": 35.521,
+          "value": "H"
+        },
+        {
+          "start": 35.521,
+          "end": 35.631,
+          "value": "X"
+        },
+        {
+          "start": 35.631,
+          "end": 35.741,
+          "value": "A"
+        },
+        {
+          "start": 35.741,
+          "end": 35.851,
+          "value": "B"
+        },
+        {
+          "start": 35.851,
+          "end": 35.961,
+          "value": "D"
+        },
+        {
+          "start": 35.961,
+          "end": 36.071,
+          "value": "C"
+        },
+        {
+          "start": 36.071,
+          "end": 36.181,
+          "value": "E"
+        },
+        {
+          "start": 36.181,
+          "end": 36.291,
+          "value": "F"
+        },
+        {
+          "start": 36.291,
+          "end": 36.401,
+          "value": "B"
+        },
+        {
+          "start": 36.401,
+          "end": 36.418,
+          "value": "G"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "rule": "07 · 08  Дуги та Вторинна дія",
+      "text": "Сьоме — рух по природних дугах, а не по прямих лініях. Восьме — вторинна дія: кліпання, дихання і жест руками.",
+      "e": "joy",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d4.wav",
+      "durationSec": 12.347,
+      "startSec": 36.668,
+      "endSec": 49.014,
+      "words": [
+        {
+          "word": "Сьоме",
+          "start": 36.718,
+          "end": 37.39
+        },
+        {
+          "word": "—",
+          "start": 37.39,
+          "end": 37.524
+        },
+        {
+          "word": "рух",
+          "start": 37.524,
+          "end": 37.927
+        },
+        {
+          "word": "по",
+          "start": 37.927,
+          "end": 38.196
+        },
+        {
+          "word": "природних",
+          "start": 38.196,
+          "end": 39.405
+        },
+        {
+          "word": "дугах,",
+          "start": 39.405,
+          "end": 40.211
+        },
+        {
+          "word": "а",
+          "start": 40.211,
+          "end": 40.346
+        },
+        {
+          "word": "не",
+          "start": 40.346,
+          "end": 40.614
+        },
+        {
+          "word": "по",
+          "start": 40.614,
+          "end": 40.883
+        },
+        {
+          "word": "прямих",
+          "start": 40.883,
+          "end": 41.689
+        },
+        {
+          "word": "лініях.",
+          "start": 41.689,
+          "end": 42.63
+        },
+        {
+          "word": "Восьме",
+          "start": 42.63,
+          "end": 43.436
+        },
+        {
+          "word": "—",
+          "start": 43.436,
+          "end": 43.57
+        },
+        {
+          "word": "вторинна",
+          "start": 43.57,
+          "end": 44.645
+        },
+        {
+          "word": "дія:",
+          "start": 44.645,
+          "end": 45.183
+        },
+        {
+          "word": "кліпання,",
+          "start": 45.183,
+          "end": 46.392
+        },
+        {
+          "word": "дихання",
+          "start": 46.392,
+          "end": 47.332
+        },
+        {
+          "word": "і",
+          "start": 47.332,
+          "end": 47.467
+        },
+        {
+          "word": "жест",
+          "start": 47.467,
+          "end": 48.004
+        },
+        {
+          "word": "руками.",
+          "start": 48.004,
+          "end": 48.945
+        }
+      ],
+      "visemes": [
+        {
+          "start": 36.668,
+          "end": 36.778,
+          "value": "A"
+        },
+        {
+          "start": 36.778,
+          "end": 36.888,
+          "value": "B"
+        },
+        {
+          "start": 36.888,
+          "end": 36.998,
+          "value": "D"
+        },
+        {
+          "start": 36.998,
+          "end": 37.108,
+          "value": "C"
+        },
+        {
+          "start": 37.108,
+          "end": 37.218,
+          "value": "E"
+        },
+        {
+          "start": 37.218,
+          "end": 37.328,
+          "value": "F"
+        },
+        {
+          "start": 37.328,
+          "end": 37.438,
+          "value": "B"
+        },
+        {
+          "start": 37.438,
+          "end": 37.548,
+          "value": "G"
+        },
+        {
+          "start": 37.548,
+          "end": 37.658,
+          "value": "H"
+        },
+        {
+          "start": 37.658,
+          "end": 37.768,
+          "value": "X"
+        },
+        {
+          "start": 37.768,
+          "end": 37.878,
+          "value": "A"
+        },
+        {
+          "start": 37.878,
+          "end": 37.988,
+          "value": "B"
+        },
+        {
+          "start": 37.988,
+          "end": 38.098,
+          "value": "D"
+        },
+        {
+          "start": 38.098,
+          "end": 38.208,
+          "value": "C"
+        },
+        {
+          "start": 38.208,
+          "end": 38.318,
+          "value": "E"
+        },
+        {
+          "start": 38.318,
+          "end": 38.428,
+          "value": "F"
+        },
+        {
+          "start": 38.428,
+          "end": 38.538,
+          "value": "B"
+        },
+        {
+          "start": 38.538,
+          "end": 38.648,
+          "value": "G"
+        },
+        {
+          "start": 38.648,
+          "end": 38.758,
+          "value": "H"
+        },
+        {
+          "start": 38.758,
+          "end": 38.868,
+          "value": "X"
+        },
+        {
+          "start": 38.868,
+          "end": 38.978,
+          "value": "A"
+        },
+        {
+          "start": 38.978,
+          "end": 39.088,
+          "value": "B"
+        },
+        {
+          "start": 39.088,
+          "end": 39.198,
+          "value": "D"
+        },
+        {
+          "start": 39.198,
+          "end": 39.308,
+          "value": "C"
+        },
+        {
+          "start": 39.308,
+          "end": 39.418,
+          "value": "E"
+        },
+        {
+          "start": 39.418,
+          "end": 39.528,
+          "value": "F"
+        },
+        {
+          "start": 39.528,
+          "end": 39.638,
+          "value": "B"
+        },
+        {
+          "start": 39.638,
+          "end": 39.748,
+          "value": "G"
+        },
+        {
+          "start": 39.748,
+          "end": 39.858,
+          "value": "H"
+        },
+        {
+          "start": 39.858,
+          "end": 39.968,
+          "value": "X"
+        },
+        {
+          "start": 39.968,
+          "end": 40.078,
+          "value": "A"
+        },
+        {
+          "start": 40.078,
+          "end": 40.188,
+          "value": "B"
+        },
+        {
+          "start": 40.188,
+          "end": 40.298,
+          "value": "D"
+        },
+        {
+          "start": 40.298,
+          "end": 40.408,
+          "value": "C"
+        },
+        {
+          "start": 40.408,
+          "end": 40.518,
+          "value": "E"
+        },
+        {
+          "start": 40.518,
+          "end": 40.628,
+          "value": "F"
+        },
+        {
+          "start": 40.628,
+          "end": 40.738,
+          "value": "B"
+        },
+        {
+          "start": 40.738,
+          "end": 40.848,
+          "value": "G"
+        },
+        {
+          "start": 40.848,
+          "end": 40.958,
+          "value": "H"
+        },
+        {
+          "start": 40.958,
+          "end": 41.068,
+          "value": "X"
+        },
+        {
+          "start": 41.068,
+          "end": 41.178,
+          "value": "A"
+        },
+        {
+          "start": 41.178,
+          "end": 41.288,
+          "value": "B"
+        },
+        {
+          "start": 41.288,
+          "end": 41.398,
+          "value": "D"
+        },
+        {
+          "start": 41.398,
+          "end": 41.508,
+          "value": "C"
+        },
+        {
+          "start": 41.508,
+          "end": 41.618,
+          "value": "E"
+        },
+        {
+          "start": 41.618,
+          "end": 41.728,
+          "value": "F"
+        },
+        {
+          "start": 41.728,
+          "end": 41.838,
+          "value": "B"
+        },
+        {
+          "start": 41.838,
+          "end": 41.948,
+          "value": "G"
+        },
+        {
+          "start": 41.948,
+          "end": 42.058,
+          "value": "H"
+        },
+        {
+          "start": 42.058,
+          "end": 42.168,
+          "value": "X"
+        },
+        {
+          "start": 42.168,
+          "end": 42.278,
+          "value": "A"
+        },
+        {
+          "start": 42.278,
+          "end": 42.388,
+          "value": "B"
+        },
+        {
+          "start": 42.388,
+          "end": 42.498,
+          "value": "D"
+        },
+        {
+          "start": 42.498,
+          "end": 42.608,
+          "value": "C"
+        },
+        {
+          "start": 42.608,
+          "end": 42.718,
+          "value": "E"
+        },
+        {
+          "start": 42.718,
+          "end": 42.828,
+          "value": "F"
+        },
+        {
+          "start": 42.828,
+          "end": 42.938,
+          "value": "B"
+        },
+        {
+          "start": 42.938,
+          "end": 43.048,
+          "value": "G"
+        },
+        {
+          "start": 43.048,
+          "end": 43.158,
+          "value": "H"
+        },
+        {
+          "start": 43.158,
+          "end": 43.268,
+          "value": "X"
+        },
+        {
+          "start": 43.268,
+          "end": 43.378,
+          "value": "A"
+        },
+        {
+          "start": 43.378,
+          "end": 43.488,
+          "value": "B"
+        },
+        {
+          "start": 43.488,
+          "end": 43.598,
+          "value": "D"
+        },
+        {
+          "start": 43.598,
+          "end": 43.708,
+          "value": "C"
+        },
+        {
+          "start": 43.708,
+          "end": 43.818,
+          "value": "E"
+        },
+        {
+          "start": 43.818,
+          "end": 43.928,
+          "value": "F"
+        },
+        {
+          "start": 43.928,
+          "end": 44.038,
+          "value": "B"
+        },
+        {
+          "start": 44.038,
+          "end": 44.148,
+          "value": "G"
+        },
+        {
+          "start": 44.148,
+          "end": 44.258,
+          "value": "H"
+        },
+        {
+          "start": 44.258,
+          "end": 44.368,
+          "value": "X"
+        },
+        {
+          "start": 44.368,
+          "end": 44.478,
+          "value": "A"
+        },
+        {
+          "start": 44.478,
+          "end": 44.588,
+          "value": "B"
+        },
+        {
+          "start": 44.588,
+          "end": 44.698,
+          "value": "D"
+        },
+        {
+          "start": 44.698,
+          "end": 44.808,
+          "value": "C"
+        },
+        {
+          "start": 44.808,
+          "end": 44.918,
+          "value": "E"
+        },
+        {
+          "start": 44.918,
+          "end": 45.028,
+          "value": "F"
+        },
+        {
+          "start": 45.028,
+          "end": 45.138,
+          "value": "B"
+        },
+        {
+          "start": 45.138,
+          "end": 45.248,
+          "value": "G"
+        },
+        {
+          "start": 45.248,
+          "end": 45.358,
+          "value": "H"
+        },
+        {
+          "start": 45.358,
+          "end": 45.468,
+          "value": "X"
+        },
+        {
+          "start": 45.468,
+          "end": 45.578,
+          "value": "A"
+        },
+        {
+          "start": 45.578,
+          "end": 45.688,
+          "value": "B"
+        },
+        {
+          "start": 45.688,
+          "end": 45.798,
+          "value": "D"
+        },
+        {
+          "start": 45.798,
+          "end": 45.908,
+          "value": "C"
+        },
+        {
+          "start": 45.908,
+          "end": 46.018,
+          "value": "E"
+        },
+        {
+          "start": 46.018,
+          "end": 46.128,
+          "value": "F"
+        },
+        {
+          "start": 46.128,
+          "end": 46.238,
+          "value": "B"
+        },
+        {
+          "start": 46.238,
+          "end": 46.348,
+          "value": "G"
+        },
+        {
+          "start": 46.348,
+          "end": 46.458,
+          "value": "H"
+        },
+        {
+          "start": 46.458,
+          "end": 46.568,
+          "value": "X"
+        },
+        {
+          "start": 46.568,
+          "end": 46.678,
+          "value": "A"
+        },
+        {
+          "start": 46.678,
+          "end": 46.788,
+          "value": "B"
+        },
+        {
+          "start": 46.788,
+          "end": 46.898,
+          "value": "D"
+        },
+        {
+          "start": 46.898,
+          "end": 47.008,
+          "value": "C"
+        },
+        {
+          "start": 47.008,
+          "end": 47.118,
+          "value": "E"
+        },
+        {
+          "start": 47.118,
+          "end": 47.228,
+          "value": "F"
+        },
+        {
+          "start": 47.228,
+          "end": 47.338,
+          "value": "B"
+        },
+        {
+          "start": 47.338,
+          "end": 47.448,
+          "value": "G"
+        },
+        {
+          "start": 47.448,
+          "end": 47.558,
+          "value": "H"
+        },
+        {
+          "start": 47.558,
+          "end": 47.668,
+          "value": "X"
+        },
+        {
+          "start": 47.668,
+          "end": 47.778,
+          "value": "A"
+        },
+        {
+          "start": 47.778,
+          "end": 47.888,
+          "value": "B"
+        },
+        {
+          "start": 47.888,
+          "end": 47.998,
+          "value": "D"
+        },
+        {
+          "start": 47.998,
+          "end": 48.108,
+          "value": "C"
+        },
+        {
+          "start": 48.108,
+          "end": 48.218,
+          "value": "E"
+        },
+        {
+          "start": 48.218,
+          "end": 48.328,
+          "value": "F"
+        },
+        {
+          "start": 48.328,
+          "end": 48.438,
+          "value": "B"
+        },
+        {
+          "start": 48.438,
+          "end": 48.548,
+          "value": "G"
+        },
+        {
+          "start": 48.548,
+          "end": 48.658,
+          "value": "H"
+        },
+        {
+          "start": 48.658,
+          "end": 48.768,
+          "value": "X"
+        },
+        {
+          "start": 48.768,
+          "end": 48.878,
+          "value": "A"
+        },
+        {
+          "start": 48.878,
+          "end": 48.988,
+          "value": "B"
+        },
+        {
+          "start": 48.988,
+          "end": 49.015,
+          "value": "D"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "rule": "09 · 10  Таймінг і Перебільшення",
+      "text": "Дев'яте — таймінг задає вагу і темп. Десяте — легке перебільшення робить емоцію яскравою і живою!",
+      "e": "shock",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d5.wav",
+      "durationSec": 10.411,
+      "startSec": 49.264,
+      "endSec": 59.675,
+      "words": [
+        {
+          "word": "Дев'яте",
+          "start": 49.314,
+          "end": 50.193
+        },
+        {
+          "word": "—",
+          "start": 50.193,
+          "end": 50.318
+        },
+        {
+          "word": "таймінг",
+          "start": 50.318,
+          "end": 51.197
+        },
+        {
+          "word": "задає",
+          "start": 51.197,
+          "end": 51.824
+        },
+        {
+          "word": "вагу",
+          "start": 51.824,
+          "end": 52.326
+        },
+        {
+          "word": "і",
+          "start": 52.326,
+          "end": 52.452
+        },
+        {
+          "word": "темп.",
+          "start": 52.452,
+          "end": 53.079
+        },
+        {
+          "word": "Десяте",
+          "start": 53.079,
+          "end": 53.832
+        },
+        {
+          "word": "—",
+          "start": 53.832,
+          "end": 53.958
+        },
+        {
+          "word": "легке",
+          "start": 53.958,
+          "end": 54.585
+        },
+        {
+          "word": "перебільшення",
+          "start": 54.585,
+          "end": 56.217
+        },
+        {
+          "word": "робить",
+          "start": 56.217,
+          "end": 56.97
+        },
+        {
+          "word": "емоцію",
+          "start": 56.97,
+          "end": 57.723
+        },
+        {
+          "word": "яскравою",
+          "start": 57.723,
+          "end": 58.727
+        },
+        {
+          "word": "і",
+          "start": 58.727,
+          "end": 58.852
+        },
+        {
+          "word": "живою!",
+          "start": 58.852,
+          "end": 59.605
+        }
+      ],
+      "visemes": [
+        {
+          "start": 49.264,
+          "end": 49.374,
+          "value": "A"
+        },
+        {
+          "start": 49.374,
+          "end": 49.484,
+          "value": "B"
+        },
+        {
+          "start": 49.484,
+          "end": 49.594,
+          "value": "D"
+        },
+        {
+          "start": 49.594,
+          "end": 49.704,
+          "value": "C"
+        },
+        {
+          "start": 49.704,
+          "end": 49.814,
+          "value": "E"
+        },
+        {
+          "start": 49.814,
+          "end": 49.924,
+          "value": "F"
+        },
+        {
+          "start": 49.924,
+          "end": 50.034,
+          "value": "B"
+        },
+        {
+          "start": 50.034,
+          "end": 50.144,
+          "value": "G"
+        },
+        {
+          "start": 50.144,
+          "end": 50.254,
+          "value": "H"
+        },
+        {
+          "start": 50.254,
+          "end": 50.364,
+          "value": "X"
+        },
+        {
+          "start": 50.364,
+          "end": 50.474,
+          "value": "A"
+        },
+        {
+          "start": 50.474,
+          "end": 50.584,
+          "value": "B"
+        },
+        {
+          "start": 50.584,
+          "end": 50.694,
+          "value": "D"
+        },
+        {
+          "start": 50.694,
+          "end": 50.804,
+          "value": "C"
+        },
+        {
+          "start": 50.804,
+          "end": 50.914,
+          "value": "E"
+        },
+        {
+          "start": 50.914,
+          "end": 51.024,
+          "value": "F"
+        },
+        {
+          "start": 51.024,
+          "end": 51.134,
+          "value": "B"
+        },
+        {
+          "start": 51.134,
+          "end": 51.244,
+          "value": "G"
+        },
+        {
+          "start": 51.244,
+          "end": 51.354,
+          "value": "H"
+        },
+        {
+          "start": 51.354,
+          "end": 51.464,
+          "value": "X"
+        },
+        {
+          "start": 51.464,
+          "end": 51.574,
+          "value": "A"
+        },
+        {
+          "start": 51.574,
+          "end": 51.684,
+          "value": "B"
+        },
+        {
+          "start": 51.684,
+          "end": 51.794,
+          "value": "D"
+        },
+        {
+          "start": 51.794,
+          "end": 51.904,
+          "value": "C"
+        },
+        {
+          "start": 51.904,
+          "end": 52.014,
+          "value": "E"
+        },
+        {
+          "start": 52.014,
+          "end": 52.124,
+          "value": "F"
+        },
+        {
+          "start": 52.124,
+          "end": 52.234,
+          "value": "B"
+        },
+        {
+          "start": 52.234,
+          "end": 52.344,
+          "value": "G"
+        },
+        {
+          "start": 52.344,
+          "end": 52.454,
+          "value": "H"
+        },
+        {
+          "start": 52.454,
+          "end": 52.564,
+          "value": "X"
+        },
+        {
+          "start": 52.564,
+          "end": 52.674,
+          "value": "A"
+        },
+        {
+          "start": 52.674,
+          "end": 52.784,
+          "value": "B"
+        },
+        {
+          "start": 52.784,
+          "end": 52.894,
+          "value": "D"
+        },
+        {
+          "start": 52.894,
+          "end": 53.004,
+          "value": "C"
+        },
+        {
+          "start": 53.004,
+          "end": 53.114,
+          "value": "E"
+        },
+        {
+          "start": 53.114,
+          "end": 53.224,
+          "value": "F"
+        },
+        {
+          "start": 53.224,
+          "end": 53.334,
+          "value": "B"
+        },
+        {
+          "start": 53.334,
+          "end": 53.444,
+          "value": "G"
+        },
+        {
+          "start": 53.444,
+          "end": 53.554,
+          "value": "H"
+        },
+        {
+          "start": 53.554,
+          "end": 53.664,
+          "value": "X"
+        },
+        {
+          "start": 53.664,
+          "end": 53.774,
+          "value": "A"
+        },
+        {
+          "start": 53.774,
+          "end": 53.884,
+          "value": "B"
+        },
+        {
+          "start": 53.884,
+          "end": 53.994,
+          "value": "D"
+        },
+        {
+          "start": 53.994,
+          "end": 54.104,
+          "value": "C"
+        },
+        {
+          "start": 54.104,
+          "end": 54.214,
+          "value": "E"
+        },
+        {
+          "start": 54.214,
+          "end": 54.324,
+          "value": "F"
+        },
+        {
+          "start": 54.324,
+          "end": 54.434,
+          "value": "B"
+        },
+        {
+          "start": 54.434,
+          "end": 54.544,
+          "value": "G"
+        },
+        {
+          "start": 54.544,
+          "end": 54.654,
+          "value": "H"
+        },
+        {
+          "start": 54.654,
+          "end": 54.764,
+          "value": "X"
+        },
+        {
+          "start": 54.764,
+          "end": 54.874,
+          "value": "A"
+        },
+        {
+          "start": 54.874,
+          "end": 54.984,
+          "value": "B"
+        },
+        {
+          "start": 54.984,
+          "end": 55.094,
+          "value": "D"
+        },
+        {
+          "start": 55.094,
+          "end": 55.204,
+          "value": "C"
+        },
+        {
+          "start": 55.204,
+          "end": 55.314,
+          "value": "E"
+        },
+        {
+          "start": 55.314,
+          "end": 55.424,
+          "value": "F"
+        },
+        {
+          "start": 55.424,
+          "end": 55.534,
+          "value": "B"
+        },
+        {
+          "start": 55.534,
+          "end": 55.644,
+          "value": "G"
+        },
+        {
+          "start": 55.644,
+          "end": 55.754,
+          "value": "H"
+        },
+        {
+          "start": 55.754,
+          "end": 55.864,
+          "value": "X"
+        },
+        {
+          "start": 55.864,
+          "end": 55.974,
+          "value": "A"
+        },
+        {
+          "start": 55.974,
+          "end": 56.084,
+          "value": "B"
+        },
+        {
+          "start": 56.084,
+          "end": 56.194,
+          "value": "D"
+        },
+        {
+          "start": 56.194,
+          "end": 56.304,
+          "value": "C"
+        },
+        {
+          "start": 56.304,
+          "end": 56.414,
+          "value": "E"
+        },
+        {
+          "start": 56.414,
+          "end": 56.524,
+          "value": "F"
+        },
+        {
+          "start": 56.524,
+          "end": 56.634,
+          "value": "B"
+        },
+        {
+          "start": 56.634,
+          "end": 56.744,
+          "value": "G"
+        },
+        {
+          "start": 56.744,
+          "end": 56.854,
+          "value": "H"
+        },
+        {
+          "start": 56.854,
+          "end": 56.964,
+          "value": "X"
+        },
+        {
+          "start": 56.964,
+          "end": 57.074,
+          "value": "A"
+        },
+        {
+          "start": 57.074,
+          "end": 57.184,
+          "value": "B"
+        },
+        {
+          "start": 57.184,
+          "end": 57.294,
+          "value": "D"
+        },
+        {
+          "start": 57.294,
+          "end": 57.404,
+          "value": "C"
+        },
+        {
+          "start": 57.404,
+          "end": 57.514,
+          "value": "E"
+        },
+        {
+          "start": 57.514,
+          "end": 57.624,
+          "value": "F"
+        },
+        {
+          "start": 57.624,
+          "end": 57.734,
+          "value": "B"
+        },
+        {
+          "start": 57.734,
+          "end": 57.844,
+          "value": "G"
+        },
+        {
+          "start": 57.844,
+          "end": 57.954,
+          "value": "H"
+        },
+        {
+          "start": 57.954,
+          "end": 58.064,
+          "value": "X"
+        },
+        {
+          "start": 58.064,
+          "end": 58.174,
+          "value": "A"
+        },
+        {
+          "start": 58.174,
+          "end": 58.284,
+          "value": "B"
+        },
+        {
+          "start": 58.284,
+          "end": 58.394,
+          "value": "D"
+        },
+        {
+          "start": 58.394,
+          "end": 58.504,
+          "value": "C"
+        },
+        {
+          "start": 58.504,
+          "end": 58.614,
+          "value": "E"
+        },
+        {
+          "start": 58.614,
+          "end": 58.724,
+          "value": "F"
+        },
+        {
+          "start": 58.724,
+          "end": 58.834,
+          "value": "B"
+        },
+        {
+          "start": 58.834,
+          "end": 58.944,
+          "value": "G"
+        },
+        {
+          "start": 58.944,
+          "end": 59.054,
+          "value": "H"
+        },
+        {
+          "start": 59.054,
+          "end": 59.164,
+          "value": "X"
+        },
+        {
+          "start": 59.164,
+          "end": 59.274,
+          "value": "A"
+        },
+        {
+          "start": 59.274,
+          "end": 59.384,
+          "value": "B"
+        },
+        {
+          "start": 59.384,
+          "end": 59.494,
+          "value": "D"
+        },
+        {
+          "start": 59.494,
+          "end": 59.604,
+          "value": "C"
+        },
+        {
+          "start": 59.604,
+          "end": 59.675,
+          "value": "E"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "rule": "11 · 12  Об'ємність та Харизма",
+      "text": "І фінал: одинадцяте — об'ємна конструкція та баланс. Дванадцяте — харизма. Ось так оживає персонаж у SyntheFrame!",
+      "e": "smug",
+      "wavPath": "/home/klayk/Стільниця/APP/SyntheFrame/workspace/renders/kuro_disney12/audio/d6.wav",
+      "durationSec": 13.012,
+      "startSec": 59.925,
+      "endSec": 72.937,
+      "words": [
+        {
+          "word": "І",
+          "start": 59.975,
+          "end": 60.108
+        },
+        {
+          "word": "фінал:",
+          "start": 60.108,
+          "end": 60.905
+        },
+        {
+          "word": "одинадцяте",
+          "start": 60.905,
+          "end": 62.234
+        },
+        {
+          "word": "—",
+          "start": 62.234,
+          "end": 62.367
+        },
+        {
+          "word": "об'ємна",
+          "start": 62.367,
+          "end": 63.298
+        },
+        {
+          "word": "конструкція",
+          "start": 63.298,
+          "end": 64.76
+        },
+        {
+          "word": "та",
+          "start": 64.76,
+          "end": 65.025
+        },
+        {
+          "word": "баланс.",
+          "start": 65.025,
+          "end": 65.956
+        },
+        {
+          "word": "Дванадцяте",
+          "start": 65.956,
+          "end": 67.285
+        },
+        {
+          "word": "—",
+          "start": 67.285,
+          "end": 67.418
+        },
+        {
+          "word": "харизма.",
+          "start": 67.418,
+          "end": 68.481
+        },
+        {
+          "word": "Ось",
+          "start": 68.481,
+          "end": 68.88
+        },
+        {
+          "word": "так",
+          "start": 68.88,
+          "end": 69.278
+        },
+        {
+          "word": "оживає",
+          "start": 69.278,
+          "end": 70.076
+        },
+        {
+          "word": "персонаж",
+          "start": 70.076,
+          "end": 71.139
+        },
+        {
+          "word": "у",
+          "start": 71.139,
+          "end": 71.272
+        },
+        {
+          "word": "SyntheFrame!",
+          "start": 71.272,
+          "end": 72.867
+        }
+      ],
+      "visemes": [
+        {
+          "start": 59.925,
+          "end": 60.035,
+          "value": "A"
+        },
+        {
+          "start": 60.035,
+          "end": 60.145,
+          "value": "B"
+        },
+        {
+          "start": 60.145,
+          "end": 60.255,
+          "value": "D"
+        },
+        {
+          "start": 60.255,
+          "end": 60.365,
+          "value": "C"
+        },
+        {
+          "start": 60.365,
+          "end": 60.475,
+          "value": "E"
+        },
+        {
+          "start": 60.475,
+          "end": 60.585,
+          "value": "F"
+        },
+        {
+          "start": 60.585,
+          "end": 60.695,
+          "value": "B"
+        },
+        {
+          "start": 60.695,
+          "end": 60.805,
+          "value": "G"
+        },
+        {
+          "start": 60.805,
+          "end": 60.915,
+          "value": "H"
+        },
+        {
+          "start": 60.915,
+          "end": 61.025,
+          "value": "X"
+        },
+        {
+          "start": 61.025,
+          "end": 61.135,
+          "value": "A"
+        },
+        {
+          "start": 61.135,
+          "end": 61.245,
+          "value": "B"
+        },
+        {
+          "start": 61.245,
+          "end": 61.355,
+          "value": "D"
+        },
+        {
+          "start": 61.355,
+          "end": 61.465,
+          "value": "C"
+        },
+        {
+          "start": 61.465,
+          "end": 61.575,
+          "value": "E"
+        },
+        {
+          "start": 61.575,
+          "end": 61.685,
+          "value": "F"
+        },
+        {
+          "start": 61.685,
+          "end": 61.795,
+          "value": "B"
+        },
+        {
+          "start": 61.795,
+          "end": 61.905,
+          "value": "G"
+        },
+        {
+          "start": 61.905,
+          "end": 62.015,
+          "value": "H"
+        },
+        {
+          "start": 62.015,
+          "end": 62.125,
+          "value": "X"
+        },
+        {
+          "start": 62.125,
+          "end": 62.235,
+          "value": "A"
+        },
+        {
+          "start": 62.235,
+          "end": 62.345,
+          "value": "B"
+        },
+        {
+          "start": 62.345,
+          "end": 62.455,
+          "value": "D"
+        },
+        {
+          "start": 62.455,
+          "end": 62.565,
+          "value": "C"
+        },
+        {
+          "start": 62.565,
+          "end": 62.675,
+          "value": "E"
+        },
+        {
+          "start": 62.675,
+          "end": 62.785,
+          "value": "F"
+        },
+        {
+          "start": 62.785,
+          "end": 62.895,
+          "value": "B"
+        },
+        {
+          "start": 62.895,
+          "end": 63.005,
+          "value": "G"
+        },
+        {
+          "start": 63.005,
+          "end": 63.115,
+          "value": "H"
+        },
+        {
+          "start": 63.115,
+          "end": 63.225,
+          "value": "X"
+        },
+        {
+          "start": 63.225,
+          "end": 63.335,
+          "value": "A"
+        },
+        {
+          "start": 63.335,
+          "end": 63.445,
+          "value": "B"
+        },
+        {
+          "start": 63.445,
+          "end": 63.555,
+          "value": "D"
+        },
+        {
+          "start": 63.555,
+          "end": 63.665,
+          "value": "C"
+        },
+        {
+          "start": 63.665,
+          "end": 63.775,
+          "value": "E"
+        },
+        {
+          "start": 63.775,
+          "end": 63.885,
+          "value": "F"
+        },
+        {
+          "start": 63.885,
+          "end": 63.995,
+          "value": "B"
+        },
+        {
+          "start": 63.995,
+          "end": 64.105,
+          "value": "G"
+        },
+        {
+          "start": 64.105,
+          "end": 64.215,
+          "value": "H"
+        },
+        {
+          "start": 64.215,
+          "end": 64.325,
+          "value": "X"
+        },
+        {
+          "start": 64.325,
+          "end": 64.435,
+          "value": "A"
+        },
+        {
+          "start": 64.435,
+          "end": 64.545,
+          "value": "B"
+        },
+        {
+          "start": 64.545,
+          "end": 64.655,
+          "value": "D"
+        },
+        {
+          "start": 64.655,
+          "end": 64.765,
+          "value": "C"
+        },
+        {
+          "start": 64.765,
+          "end": 64.875,
+          "value": "E"
+        },
+        {
+          "start": 64.875,
+          "end": 64.985,
+          "value": "F"
+        },
+        {
+          "start": 64.985,
+          "end": 65.095,
+          "value": "B"
+        },
+        {
+          "start": 65.095,
+          "end": 65.205,
+          "value": "G"
+        },
+        {
+          "start": 65.205,
+          "end": 65.315,
+          "value": "H"
+        },
+        {
+          "start": 65.315,
+          "end": 65.425,
+          "value": "X"
+        },
+        {
+          "start": 65.425,
+          "end": 65.535,
+          "value": "A"
+        },
+        {
+          "start": 65.535,
+          "end": 65.645,
+          "value": "B"
+        },
+        {
+          "start": 65.645,
+          "end": 65.755,
+          "value": "D"
+        },
+        {
+          "start": 65.755,
+          "end": 65.865,
+          "value": "C"
+        },
+        {
+          "start": 65.865,
+          "end": 65.975,
+          "value": "E"
+        },
+        {
+          "start": 65.975,
+          "end": 66.085,
+          "value": "F"
+        },
+        {
+          "start": 66.085,
+          "end": 66.195,
+          "value": "B"
+        },
+        {
+          "start": 66.195,
+          "end": 66.305,
+          "value": "G"
+        },
+        {
+          "start": 66.305,
+          "end": 66.415,
+          "value": "H"
+        },
+        {
+          "start": 66.415,
+          "end": 66.525,
+          "value": "X"
+        },
+        {
+          "start": 66.525,
+          "end": 66.635,
+          "value": "A"
+        },
+        {
+          "start": 66.635,
+          "end": 66.745,
+          "value": "B"
+        },
+        {
+          "start": 66.745,
+          "end": 66.855,
+          "value": "D"
+        },
+        {
+          "start": 66.855,
+          "end": 66.965,
+          "value": "C"
+        },
+        {
+          "start": 66.965,
+          "end": 67.075,
+          "value": "E"
+        },
+        {
+          "start": 67.075,
+          "end": 67.185,
+          "value": "F"
+        },
+        {
+          "start": 67.185,
+          "end": 67.295,
+          "value": "B"
+        },
+        {
+          "start": 67.295,
+          "end": 67.405,
+          "value": "G"
+        },
+        {
+          "start": 67.405,
+          "end": 67.515,
+          "value": "H"
+        },
+        {
+          "start": 67.515,
+          "end": 67.625,
+          "value": "X"
+        },
+        {
+          "start": 67.625,
+          "end": 67.735,
+          "value": "A"
+        },
+        {
+          "start": 67.735,
+          "end": 67.845,
+          "value": "B"
+        },
+        {
+          "start": 67.845,
+          "end": 67.955,
+          "value": "D"
+        },
+        {
+          "start": 67.955,
+          "end": 68.065,
+          "value": "C"
+        },
+        {
+          "start": 68.065,
+          "end": 68.175,
+          "value": "E"
+        },
+        {
+          "start": 68.175,
+          "end": 68.285,
+          "value": "F"
+        },
+        {
+          "start": 68.285,
+          "end": 68.395,
+          "value": "B"
+        },
+        {
+          "start": 68.395,
+          "end": 68.505,
+          "value": "G"
+        },
+        {
+          "start": 68.505,
+          "end": 68.615,
+          "value": "H"
+        },
+        {
+          "start": 68.615,
+          "end": 68.725,
+          "value": "X"
+        },
+        {
+          "start": 68.725,
+          "end": 68.835,
+          "value": "A"
+        },
+        {
+          "start": 68.835,
+          "end": 68.945,
+          "value": "B"
+        },
+        {
+          "start": 68.945,
+          "end": 69.055,
+          "value": "D"
+        },
+        {
+          "start": 69.055,
+          "end": 69.165,
+          "value": "C"
+        },
+        {
+          "start": 69.165,
+          "end": 69.275,
+          "value": "E"
+        },
+        {
+          "start": 69.275,
+          "end": 69.385,
+          "value": "F"
+        },
+        {
+          "start": 69.385,
+          "end": 69.495,
+          "value": "B"
+        },
+        {
+          "start": 69.495,
+          "end": 69.605,
+          "value": "G"
+        },
+        {
+          "start": 69.605,
+          "end": 69.715,
+          "value": "H"
+        },
+        {
+          "start": 69.715,
+          "end": 69.825,
+          "value": "X"
+        },
+        {
+          "start": 69.825,
+          "end": 69.935,
+          "value": "A"
+        },
+        {
+          "start": 69.935,
+          "end": 70.045,
+          "value": "B"
+        },
+        {
+          "start": 70.045,
+          "end": 70.155,
+          "value": "D"
+        },
+        {
+          "start": 70.155,
+          "end": 70.265,
+          "value": "C"
+        },
+        {
+          "start": 70.265,
+          "end": 70.375,
+          "value": "E"
+        },
+        {
+          "start": 70.375,
+          "end": 70.485,
+          "value": "F"
+        },
+        {
+          "start": 70.485,
+          "end": 70.595,
+          "value": "B"
+        },
+        {
+          "start": 70.595,
+          "end": 70.705,
+          "value": "G"
+        },
+        {
+          "start": 70.705,
+          "end": 70.815,
+          "value": "H"
+        },
+        {
+          "start": 70.815,
+          "end": 70.925,
+          "value": "X"
+        },
+        {
+          "start": 70.925,
+          "end": 71.035,
+          "value": "A"
+        },
+        {
+          "start": 71.035,
+          "end": 71.145,
+          "value": "B"
+        },
+        {
+          "start": 71.145,
+          "end": 71.255,
+          "value": "D"
+        },
+        {
+          "start": 71.255,
+          "end": 71.365,
+          "value": "C"
+        },
+        {
+          "start": 71.365,
+          "end": 71.475,
+          "value": "E"
+        },
+        {
+          "start": 71.475,
+          "end": 71.585,
+          "value": "F"
+        },
+        {
+          "start": 71.585,
+          "end": 71.695,
+          "value": "B"
+        },
+        {
+          "start": 71.695,
+          "end": 71.805,
+          "value": "G"
+        },
+        {
+          "start": 71.805,
+          "end": 71.915,
+          "value": "H"
+        },
+        {
+          "start": 71.915,
+          "end": 72.025,
+          "value": "X"
+        },
+        {
+          "start": 72.025,
+          "end": 72.135,
+          "value": "A"
+        },
+        {
+          "start": 72.135,
+          "end": 72.245,
+          "value": "B"
+        },
+        {
+          "start": 72.245,
+          "end": 72.355,
+          "value": "D"
+        },
+        {
+          "start": 72.355,
+          "end": 72.465,
+          "value": "C"
+        },
+        {
+          "start": 72.465,
+          "end": 72.575,
+          "value": "E"
+        },
+        {
+          "start": 72.575,
+          "end": 72.685,
+          "value": "F"
+        },
+        {
+          "start": 72.685,
+          "end": 72.795,
+          "value": "B"
+        },
+        {
+          "start": 72.795,
+          "end": 72.905,
+          "value": "G"
+        },
+        {
+          "start": 72.905,
+          "end": 72.937,
+          "value": "H"
+        }
+      ]
+    }
+  ]
+}
