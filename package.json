@@ -16,7 +16,7 @@
     "test": "bun test packages/dsl/tests apps/sidecar/tests"
   },
   "devDependencies": {
-    "@types/bun": "^1.2.4",
+    "@types/bun": "^1.5.0",
     "typescript": "^5.8.2"
   }
 }

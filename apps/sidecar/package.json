@@ -11,6 +11,8 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@ikijs/format": "0.15.0",
+    "@ikijs/mcp": "0.55.0",
     "@syntheframe/dsl": "workspace:*",
     "zod": "^3.24.2"
   }
