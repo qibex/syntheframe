@@ -239,6 +239,28 @@ function renderFallbackDarkNeonRoomSvg(): React.ReactNode {
   );
 }
 
+function deterministicHandheld(t: number): { x: number; y: number; rotation: number } {
+  return {
+    x: Math.sin(t * 0.83) * 2.4 + Math.sin(t * 1.31) * 1.1,
+    y: Math.cos(t * 0.71) * 1.9,
+    rotation: Math.sin(t * 0.47) * 0.28,
+  };
+}
+
+function parallaxLayerTransforms(t: number): { bg: string; chars: string; fg: string } {
+  const bgX = Math.sin(t * 0.41) * 4.6 + Math.sin(t * 0.17) * 1.8;
+  const bgY = Math.cos(t * 0.33) * 3.2;
+  const fgX = -Math.sin(t * 0.57) * 10.5 + Math.sin(t * 0.21) * 2.6;
+  const fgY = -Math.cos(t * 0.47) * 5.2;
+  const chX = -Math.sin(t * 0.41) * 1.5;
+  const chY = -Math.cos(t * 0.33) * 0.8;
+  return {
+    bg: `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0) scale(1.055)`,
+    chars: `translate3d(${chX.toFixed(2)}px, ${chY.toFixed(2)}px, 0)`,
+    fg: `translate3d(${fgX.toFixed(2)}px, ${fgY.toFixed(2)}px, 0) scale(1.035)`,
+  };
+}
+
 function renderAtmosphereOverlay(
   atmosphere: SceneAtmosphere,
   t: number
@@ -246,13 +268,14 @@ function renderAtmosphereOverlay(
   if (atmosphere === "none") return null;
 
   if (atmosphere === "rain") {
-    const drops = Array.from({ length: 24 }, (_, i) => {
+    const drops = Array.from({ length: 42 }, (_, i) => {
+      const far = i % 3 === 0;
       const seed = (i * 73 + 19) % 100;
-      const speed = 290 + (i % 5) * 42;
-      const y = ((seed * 6.4 + t * speed) % 720) - 60;
-      const x = ((i * 37 + 11) % 380) - Math.floor(y * 0.14);
-      const len = 22 + (i % 4) * 9;
-      const alpha = 0.14 + (i % 3) * 0.06;
+      const speed = far ? 185 + (i % 5) * 28 : 430 + (i % 6) * 58;
+      const y = ((seed * 6.4 + t * speed) % 740) - 70;
+      const x = ((i * 37 + 11) % 390) - Math.floor(y * 0.15);
+      const len = far ? 12 + (i % 3) * 5 : 24 + (i % 4) * 12;
+      const alpha = far ? 0.1 + (i % 2) * 0.04 : 0.2 + (i % 3) * 0.07;
       return (
         <line
           key={`rain-${i}`}
@@ -262,8 +285,27 @@ function renderAtmosphereOverlay(
           y2={y + len}
           stroke="#9EE8F5"
           strokeOpacity={alpha}
-          strokeWidth={1.1}
+          strokeWidth={far ? 0.9 : 1.35}
           strokeLinecap="round"
+        />
+      );
+    });
+    const splashes = Array.from({ length: 9 }, (_, i) => {
+      const cycle = (t * 1.65 + i * 0.37) % 1;
+      const cx = ((i * 47 + 23) % 340) + 10;
+      const cy = 606 + (i % 4) * 5;
+      const rx = 2 + cycle * 11;
+      return (
+        <ellipse
+          key={`splash-${i}`}
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={rx * 0.34}
+          fill="none"
+          stroke="#9EE8F5"
+          strokeOpacity={(1 - cycle) * 0.3}
+          strokeWidth={0.9}
         />
       );
     });
@@ -273,18 +315,26 @@ function renderAtmosphereOverlay(
         className="pointer-events-none absolute inset-0 z-12 h-full w-full"
         preserveAspectRatio="none"
       >
-        {drops}
+        <g>{drops}</g>
+        {splashes}
       </svg>
     );
   }
 
   if (atmosphere === "screen_glow") {
-    const pulse = 0.11 + Math.sin(t * 2.6) * 0.025;
+    const pulse =
+      0.11 +
+      Math.sin(t * 2.6) * 0.025 +
+      Math.sin(t * 17.3) * 0.012 +
+      Math.sin(t * 41.7) * 0.006;
+    const scanTop = ((t * 9.5) % 130) - 15;
+    const scanMid = scanTop + 4;
+    const scanBottom = scanTop + 9;
     return (
       <div
-        className="pointer-events-none absolute inset-0 z-11"
+        className="pointer-events-none absolute inset-0 z-9"
         style={{
-          background: `radial-gradient(ellipse 68% 44% at 78% 66%, rgba(0, 184, 212, ${pulse.toFixed(3)}) 0%, transparent 72%)`,
+          background: `radial-gradient(ellipse 68% 44% at 78% 66%, rgba(0, 184, 212, ${pulse.toFixed(3)}) 0%, transparent 72%), linear-gradient(180deg, transparent ${scanTop.toFixed(1)}%, rgba(0,184,212,0.07) ${scanMid.toFixed(1)}%, transparent ${scanBottom.toFixed(1)}%)`,
         }}
       />
     );
@@ -323,17 +373,18 @@ function renderAtmosphereOverlay(
 
 function renderForegroundOverlay(
   foreground: SceneForeground,
-  _t: number
+  t: number
 ): React.ReactNode {
   if (foreground === "none") return null;
+
+  const monitorFlicker = 0.62 + Math.sin(t * 11.3) * 0.05 + Math.sin(t * 29.1) * 0.03;
 
   if (foreground === "desk_monitors") {
     return (
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 z-13 h-[22%]"
         style={{
-          background:
-            "linear-gradient(to top, rgba(6,8,12,0.68) 0%, rgba(0,184,212,0.06) 45%, transparent 100%)",
+          background: `linear-gradient(to top, rgba(6,8,12,${monitorFlicker.toFixed(3)}) 0%, rgba(0,184,212,0.07) 45%, transparent 100%)`,
         }}
       />
     );
@@ -344,14 +395,14 @@ function renderForegroundOverlay(
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 z-13 h-[20%]"
         style={{
-          background:
-            "linear-gradient(to top, rgba(6,8,12,0.64) 0%, rgba(10,16,22,0.22) 50%, transparent 100%)",
+          background: `linear-gradient(to top, rgba(6,8,12,${(monitorFlicker - 0.04).toFixed(3)}) 0%, rgba(10,16,22,0.24) 50%, transparent 100%)`,
         }}
       />
     );
   }
 
   if (foreground === "balcony_railing") {
+    const wetGlow = 0.42 + Math.sin(t * 2.2) * 0.12;
     return (
       <svg
         viewBox="0 0 360 640"
@@ -360,7 +411,7 @@ function renderForegroundOverlay(
       >
         <rect x="0" y="612" width="360" height="28" fill="#0B0F14" opacity="0.82" />
         <rect x="0" y="608" width="360" height="6" fill="#1F2933" stroke="#050709" strokeWidth="2.5" />
-        <line x1="0" y1="609" x2="360" y2="609" stroke="#7CE8FA" strokeOpacity="0.48" strokeWidth="1.4" />
+        <line x1="0" y1="609" x2="360" y2="609" stroke="#7CE8FA" strokeOpacity={wetGlow} strokeWidth="1.4" />
       </svg>
     );
   }
@@ -569,6 +620,10 @@ export function HyperFramesStage2D({
       ? Math.sin(currentTimeSec * 90) * 6
       : 0;
 
+  const t = currentTimeSec;
+  const handheld = deterministicHandheld(t);
+  const parallax = parallaxLayerTransforms(t);
+
   return (
     <div
       ref={cameraRef}
@@ -578,169 +633,226 @@ export function HyperFramesStage2D({
         transform: initialCamZoom !== 1 ? `scale(${initialCamZoom})` : undefined,
       }}
     >
-      {/* Завантажений 9:16 арт-фон або деталізований темний неоновий інтер'єр-фолбек */}
-      {uploadedBgUrl ? (
-        <img
-          src={uploadedBgUrl}
-          alt={matchedBg?.name ?? scene.bg}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        renderFallbackDarkNeonRoomSvg()
-      )}
-
-      {ambientTint && (
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundColor: ambientTint,
-            opacity: tintOpacity,
-            mixBlendMode: "soft-light",
-          }}
-        />
-      )}
-
-      {/* Персонажі 2D-сцени: правило третин 9:16 (очі у верхній третині, жодних CSS-трансформів на rootEl) */}
-      <div className="pointer-events-none absolute inset-0 z-10">
-        {scene.cast.map((entry) => {
-          const { id, slot, flip, face, e, y, scale, depth } = normalizeCastEntry(entry);
-          const rig = rigsById[id] ?? getDefaultRigById(id);
-          const isSpeaking = activeLine ? id === activeLine.who : false;
-          const hasAnySpeaker = Boolean(activeLine);
-          const shouldFlip = face ? face === "left" : flip;
-          const isMascot = isFloatingCompactCharacter(rig);
-
-          const liveEmote = resolvedTimeline.acts.find(
-            (ra) =>
-              ra.act.do === "emote" &&
-              ra.act.who === id &&
-              currentTimeSec >= ra.startSec &&
-              currentTimeSec <= ra.endSec
-          );
-          const emoteAct = liveEmote?.act.do === "emote" ? liveEmote.act : undefined;
-          const activeEmotion =
-            emoteAct?.e ?? (isSpeaking && activeLine ? activeLine.e : e ?? "calm");
-
-          const autoScale = isMascot ? framingSpec.mascotScale : 1;
-          const userScale = scale ?? 1;
-          const depthScale = depth === "back" ? 0.88 : depth === "front" ? 1.08 : 1;
-          const effectiveWidthPct =
-            framingSpec.humanWidthPct * autoScale * userScale * depthScale;
-
-          const autoLiftPct = isMascot ? framingSpec.mascotLiftPct : 0;
-          const userLiftPct = y ?? 0;
-          const effectiveBottomPct =
-            framingSpec.humanBottomPct + autoLiftPct + userLiftPct;
-
-          const centerPct = framingSpec.slotCenterPct[slot] ?? 50;
-          const leftPct = centerPct - effectiveWidthPct * 0.5;
-          const offstageOpacity = slot === "OFF_L" || slot === "OFF_R" ? 0.45 : 1;
-          const depthZ = depth === "back" ? 2 : depth === "front" ? 8 : 5;
-          const zIndex = depthZ + (isSpeaking ? 2 : 0);
-
-          const speakerFilter =
-            hasAnySpeaker && !isSpeaking
-              ? "brightness(0.92) saturate(0.95)"
-              : undefined;
-
-          return (
-            <div
-              key={id}
-              ref={(el) => {
-                charRootRefs.current[id] = el;
-              }}
-              className="absolute flex flex-col items-center"
-              style={{
-                left: `${leftPct.toFixed(2)}%`,
-                bottom: `${effectiveBottomPct.toFixed(2)}%`,
-                width: `${effectiveWidthPct.toFixed(2)}%`,
-                opacity: offstageOpacity,
-                zIndex,
-              }}
-            >
-              <div
-                className="w-full"
-                style={speakerFilter ? { filter: speakerFilter } : undefined}
-              >
-                <CharacterRigSvg
-                  rig={rig}
-                  emotion={activeEmotion}
-                  viseme={isSpeaking ? liveViseme : "X"}
-                  pose={resolvePoseForEmotion(rig, activeEmotion, emoteAct?.pose)}
-                  fx={emoteAct?.fx}
-                  flip={shouldFlip}
-                  floating={isMascot || userLiftPct > 10}
-                  showBones={showBones && !deterministic}
-                  deterministic={deterministic}
-                  svgRef={(el) => {
-                    charSvgRefs.current[id] = el;
-                  }}
-                  className="h-auto w-full"
-                />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Детерміновані атмосферні ефекти (дощ / неоновий пил / світіння моніторів) */}
-      {renderAtmosphereOverlay(atmosphere, currentTimeSec)}
-
-      {/* Передній план (2.5D оклюзія столу/стійки/перил) */}
-      {renderForegroundOverlay(foreground, currentTimeSec)}
-
-      {/* Кінематографічне світлове об'єднання (lighting color-wrap + віньєтка) */}
+      {/* Мікродрейф "з рук" + 2.5D-паралакс шарів (детерміновано від currentTimeSec) */}
       <div
-        className="pointer-events-none absolute inset-0 z-14"
-        style={resolveLightingOverlayStyle(lighting)}
-      />
-
-      {/* Перебивка на весь екран (cutaway) */}
-      {cutawayAct && (
-        <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#0A0A0C]">
-          {cutawayUrl ? (
-            cutawayIsVideo ? (
-              <video
-                src={cutawayUrl}
-                muted
-                loop
-                playsInline
-                autoPlay
-                className="h-full w-full object-cover"
-                style={{
-                  transform: `translateX(${cutawayGlitchX}px) scale(${1 + 0.06 * cutawayProgress})`,
-                }}
+        className="absolute inset-0"
+        style={{
+          transform: `translate3d(${handheld.x.toFixed(2)}px, ${handheld.y.toFixed(2)}px, 0) rotate(${handheld.rotation.toFixed(3)}deg)`,
+          transformOrigin: "50% 50%",
+        }}
+      >
+        {/* Далекий фон: DoF-blur на статичному шарі + сповільнений паралакс */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            transform: parallax.bg,
+            transformOrigin: "50% 50%",
+          }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              filter: "blur(1.6px) saturate(1.05) brightness(0.9)",
+              transform: "scale(1.02)",
+              transformOrigin: "50% 50%",
+            }}
+          >
+            {uploadedBgUrl ? (
+              <img
+                src={uploadedBgUrl}
+                alt={matchedBg?.name ?? scene.bg}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
             ) : (
-              <img
-                src={cutawayUrl}
-                alt={cutawayAct.assetId}
-                className="h-full w-full object-cover"
+              renderFallbackDarkNeonRoomSvg()
+            )}
+
+            {ambientTint && (
+              <div
+                className="pointer-events-none absolute inset-0"
                 style={{
-                  transform: `translateX(${cutawayGlitchX}px) scale(${1 + 0.08 * cutawayProgress})`,
+                  backgroundColor: ambientTint,
+                  opacity: tintOpacity,
+                  mixBlendMode: "soft-light",
                 }}
               />
-            )
-          ) : (
-            <div
-              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#191330] via-[#111524] to-[#0A0A0C]"
-              style={{ transform: `translateX(${cutawayGlitchX}px)` }}
-            >
-              <span className="px-6 text-center text-sm font-bold tracking-widest text-white/70 uppercase">
-                {cutawayAct.assetId}
-              </span>
-            </div>
-          )}
+            )}
+          </div>
         </div>
-      )}
 
-      {/* Реквізит / об'єкт кидка (throw / prop) */}
-      <div
-        ref={projectileRef}
-        className="pointer-events-none absolute top-[44%] left-1/2 z-15 -ml-4 flex h-8 w-8 items-center justify-center rounded-xl border border-warning/70 bg-warning-container/90 text-[10px] font-bold text-warning shadow-lg"
-        style={{ opacity: 0 }}
-      >
-        ⚡
+        {/* Персонажі 2D-сцени: гострі, з мікро-паралаксом та 3/4-доворотом корпусу */}
+        <div
+          className="pointer-events-none absolute inset-0 z-10"
+          style={{ transform: parallax.chars, transformOrigin: "50% 50%" }}
+        >
+          {scene.cast.map((entry) => {
+            const { id, slot, flip, face, e, y, scale, depth } = normalizeCastEntry(entry);
+            const rig = rigsById[id] ?? getDefaultRigById(id);
+            const isSpeaking = activeLine ? id === activeLine.who : false;
+            const hasAnySpeaker = Boolean(activeLine);
+            const shouldFlip = face ? face === "left" : flip;
+            const isMascot = isFloatingCompactCharacter(rig);
+
+            const liveEmote = resolvedTimeline.acts.find(
+              (ra) =>
+                ra.act.do === "emote" &&
+                ra.act.who === id &&
+                currentTimeSec >= ra.startSec &&
+                currentTimeSec <= ra.endSec
+            );
+            const emoteAct = liveEmote?.act.do === "emote" ? liveEmote.act : undefined;
+            const activeEmotion =
+              emoteAct?.e ?? (isSpeaking && activeLine ? activeLine.e : e ?? "calm");
+
+            const autoScale = isMascot ? framingSpec.mascotScale : 1;
+            const userScale = scale ?? 1;
+            const depthScale = depth === "back" ? 0.88 : depth === "front" ? 1.08 : 1;
+            const effectiveWidthPct =
+              framingSpec.humanWidthPct * autoScale * userScale * depthScale;
+
+            const autoLiftPct = isMascot ? framingSpec.mascotLiftPct : 0;
+            const userLiftPct = y ?? 0;
+            const effectiveBottomPct =
+              framingSpec.humanBottomPct + autoLiftPct + userLiftPct;
+
+            const centerPct = framingSpec.slotCenterPct[slot] ?? 50;
+            const leftPct = centerPct - effectiveWidthPct * 0.5;
+            const offstageOpacity = slot === "OFF_L" || slot === "OFF_R" ? 0.45 : 1;
+            const depthZ = depth === "back" ? 2 : depth === "front" ? 8 : 5;
+            const zIndex = depthZ + (isSpeaking ? 2 : 0);
+
+            const dimFilter =
+              hasAnySpeaker && !isSpeaking
+                ? "brightness(0.86) saturate(0.88)"
+                : undefined;
+            const filterValue = dimFilter;
+
+            const turnDir =
+              slot === "left" || slot === "OFF_L"
+                ? 1
+                : slot === "right" || slot === "OFF_R"
+                  ? -1
+                  : 0;
+            const turnDeg = turnDir * (isSpeaking ? 7 : 3);
+            const poseTransform =
+              turnDir !== 0 ? `perspective(760px) rotateY(${turnDeg}deg)` : undefined;
+
+            return (
+              <div
+                key={id}
+                ref={(el) => {
+                  charRootRefs.current[id] = el;
+                }}
+                className="absolute flex flex-col items-center"
+                style={{
+                  left: `${leftPct.toFixed(2)}%`,
+                  bottom: `${effectiveBottomPct.toFixed(2)}%`,
+                  width: `${effectiveWidthPct.toFixed(2)}%`,
+                  opacity: offstageOpacity,
+                  zIndex,
+                }}
+              >
+                <div
+                  className="w-full"
+                  style={{
+                    filter: filterValue,
+                    transform: poseTransform,
+                    transformOrigin: "50% 84%",
+                  }}
+                >
+                  <CharacterRigSvg
+                    rig={rig}
+                    emotion={activeEmotion}
+                    viseme={isSpeaking ? liveViseme : "X"}
+                    pose={resolvePoseForEmotion(rig, activeEmotion, emoteAct?.pose)}
+                    fx={emoteAct?.fx}
+                    flip={shouldFlip}
+                    floating={isMascot || userLiftPct > 10}
+                    showBones={showBones && !deterministic}
+                    deterministic={deterministic}
+                    svgRef={(el) => {
+                      charSvgRefs.current[id] = el;
+                    }}
+                    className="h-auto w-full"
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Детерміновані атмосферні ефекти (дощ / неоновий пил / світіння моніторів) */}
+        {renderAtmosphereOverlay(atmosphere, t)}
+
+        {/* Передній план: швидший паралакс + м'який DoF-blur */}
+        <div
+          className="pointer-events-none absolute inset-0 z-13"
+          style={{
+            transform: parallax.fg,
+            transformOrigin: "50% 50%",
+          }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{ filter: "blur(0.85px)", transform: "scale(1.03)" }}
+          >
+            {renderForegroundOverlay(foreground, t)}
+          </div>
+        </div>
+
+        {/* Кінематографічне світлове об'єднання (lighting color-wrap + віньєтка) */}
+        <div
+          className="pointer-events-none absolute inset-0 z-14"
+          style={resolveLightingOverlayStyle(lighting)}
+        />
+
+        {/* Перебивка на весь екран (cutaway) */}
+        {cutawayAct && (
+          <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#0A0A0C]">
+            {cutawayUrl ? (
+              cutawayIsVideo ? (
+                <video
+                  src={cutawayUrl}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  className="h-full w-full object-cover"
+                  style={{
+                    transform: `translateX(${cutawayGlitchX}px) scale(${1 + 0.06 * cutawayProgress})`,
+                  }}
+                />
+              ) : (
+                <img
+                  src={cutawayUrl}
+                  alt={cutawayAct.assetId}
+                  className="h-full w-full object-cover"
+                  style={{
+                    transform: `translateX(${cutawayGlitchX}px) scale(${1 + 0.08 * cutawayProgress})`,
+                  }}
+                />
+              )
+            ) : (
+              <div
+                className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#191330] via-[#111524] to-[#0A0A0C]"
+                style={{ transform: `translateX(${cutawayGlitchX}px)` }}
+              >
+                <span className="px-6 text-center text-sm font-bold tracking-widest text-white/70 uppercase">
+                  {cutawayAct.assetId}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Реквізит / об'єкт кидка (throw / prop) */}
+        <div
+          ref={projectileRef}
+          className="pointer-events-none absolute top-[44%] left-1/2 z-15 -ml-4 flex h-8 w-8 items-center justify-center rounded-xl border border-warning/70 bg-warning-container/90 text-[10px] font-bold text-warning shadow-lg"
+          style={{ opacity: 0 }}
+        >
+          ⚡
+        </div>
       </div>
     </div>
   );

@@ -361,14 +361,18 @@ export function applyCameraShot(
 
   if (shot === "shake") {
     const shakeScale = Math.max(1.04, zoom ?? 1.06);
-    const c1 = clampCameraPan(focusX - 5, focusY - 2, shakeScale, stageW, stageH);
-    const c2 = clampCameraPan(focusX + 5, focusY + 2, shakeScale, stageW, stageH);
-    const c3 = clampCameraPan(focusX - 3, focusY + 1, shakeScale, stageW, stageH);
-    const c0 = clampCameraPan(focusX, focusY, shakeScale, stageW, stageH);
-    tl.to(cameraEl, { scale: shakeScale, x: c1.x, y: c1.y, rotation: -0.6, duration: 0.06, ease: "none" }, startSec)
-      .to(cameraEl, { x: c2.x, y: c2.y, rotation: 0.6, duration: 0.06, ease: "none" }, startSec + 0.06)
-      .to(cameraEl, { x: c3.x, y: c3.y, rotation: -0.35, duration: 0.06, ease: "none" }, startSec + 0.12)
-      .to(cameraEl, { x: c0.x, y: c0.y, rotation: 0, duration: 0.12, ease: "power2.out" }, startSec + 0.18);
+    const base = clampCameraPan(focusX, focusY, shakeScale, stageW, stageH);
+    const jx = Math.max(3, Math.min(6, stageW * 0.014));
+    const jy = Math.max(1.5, Math.min(3, stageH * 0.004));
+    tl.to(
+      cameraEl,
+      { scale: shakeScale, x: base.x, y: base.y, rotation: 0, duration: 0.04, ease: "power2.out" },
+      startSec
+    )
+      .to(cameraEl, { x: base.x - jx, y: base.y - jy, rotation: -0.75, duration: 0.05, ease: "none" }, startSec + 0.04)
+      .to(cameraEl, { x: base.x + jx, y: base.y + jy, rotation: 0.75, duration: 0.055, ease: "none" }, startSec + 0.09)
+      .to(cameraEl, { x: base.x - jx * 0.65, y: base.y + jy * 0.4, rotation: -0.45, duration: 0.055, ease: "none" }, startSec + 0.145)
+      .to(cameraEl, { x: base.x, y: base.y, rotation: 0, duration: 0.12, ease: "power3.out" }, startSec + 0.2);
     return;
   }
 
@@ -401,7 +405,59 @@ export function applyCameraShot(
     return;
   }
 
-  const tweenDur = shot === "whip" ? 0.2 : Math.max(0.25, dur);
+  if (shot === "reset") {
+    tl.to(
+      cameraEl,
+      { scale: 1, x: 0, y: 0, rotation: 0, duration: Math.max(0.25, Math.min(0.6, dur)), ease: "power3.out" },
+      startSec
+    );
+    return;
+  }
+
+  // Живий "punch-in": швидкий старт з легким overshoot-ом і м'якою посадкою.
+  if (shot === "zoom_in" || shot === "close") {
+    const punchDur = Math.max(0.16, Math.min(0.42, dur));
+    const overshoot = clampVal(rawScale * 1.045, 1.0, 1.48);
+    const outDur = punchDur * 0.46;
+    const settleDur = Math.max(0.08, punchDur - outDur);
+    const kick = (focusX >= 0 ? -1 : 1) * 0.55;
+    tl.to(
+      cameraEl,
+      { scale: overshoot, x: clamped.x, y: clamped.y, rotation: kick, duration: outDur, ease: "power3.out" },
+      startSec
+    ).to(
+      cameraEl,
+      { scale: clamped.scale, x: clamped.x, y: clamped.y, rotation: 0, duration: settleDur, ease: "power2.out" },
+      startSec + outDur
+    );
+    return;
+  }
+
+  if (shot === "whip") {
+    const whipDur = Math.max(0.14, Math.min(0.26, dur));
+    const outDur = whipDur * 0.55;
+    const kick = (focusX >= 0 ? 1 : -1) * 1.5;
+    tl.to(
+      cameraEl,
+      { scale: clamped.scale, x: clamped.x, y: clamped.y, rotation: kick, duration: outDur, ease: "power4.out" },
+      startSec
+    ).to(
+      cameraEl,
+      { rotation: 0, duration: Math.max(0.12, whipDur - outDur), ease: "power3.out" },
+      startSec + outDur
+    );
+    return;
+  }
+
+  const tweenDur = shot === "zoom_out" ? Math.max(0.28, dur) : Math.max(0.25, dur);
+  const ease =
+    shot === "pan" || shot === "zoom"
+      ? "sine.inOut"
+      : shot === "zoom_out"
+        ? "power3.out"
+        : shot === "wide" || shot === "mid"
+          ? "power3.out"
+          : "power2.out";
 
   tl.to(
     cameraEl,
@@ -411,7 +467,7 @@ export function applyCameraShot(
       y: clamped.y,
       rotation: 0,
       duration: tweenDur,
-      ease: shot === "whip" ? "power3.out" : "power2.inOut",
+      ease,
     },
     startSec
   );

@@ -12,7 +12,7 @@ import type { BodyLayerDef } from "./layer-presets";
 export interface DraftRigBuildInput {
   effectiveId: string;
   nameUk: string;
-  rigFormat: "png" | "svg";
+  rigFormat: "png" | "svg" | "hybrid";
   archetype: "human" | "robot";
   ttsVoice: string;
   primaryColor: string;
@@ -80,10 +80,11 @@ export function buildDraftPreviewRig(input: DraftRigBuildInput): CharacterRig {
     const baseLayer = baseById.get(def.id);
     const uploadUrl = input.blobUrls[`layer:${def.id}`];
     if (!baseLayer && !uploadUrl) continue;
+    const uploadKind = input.rigFormat === "svg" ? "svg" : "png";
     layers.push({
       id: def.id,
       labelUk: def.labelUk.trim() || def.id,
-      kind: uploadUrl ? input.rigFormat : baseLayer?.kind ?? input.rigFormat,
+      kind: uploadUrl ? uploadKind : baseLayer?.kind ?? uploadKind,
       parent: def.parent,
       src: uploadUrl ?? baseLayer?.src,
       place: def.place,

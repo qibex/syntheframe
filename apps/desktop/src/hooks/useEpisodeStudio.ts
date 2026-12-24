@@ -13,7 +13,9 @@ import type { SaveSyncState } from "../components/shell/StudioTopBar";
 import {
   DEFAULT_SUBTITLES,
   buildNewSceneTemplate,
+  buildNextLineId,
   ensureScenes,
+  getNextSceneNumber,
   removeLineAndOrphanActs,
   replaceSceneInEpisode,
 } from "../lib/episode-helpers";
@@ -124,7 +126,12 @@ export function useEpisodeStudio(
   const timings = resolvedTimeline.lines;
   const totalSec = resolvedTimeline.totalDurationSec;
   const [activeBeatHint, setActiveBeatHint] = useState(0);
-  const clock = usePreviewClock(timings, totalSec, activeBeatHint);
+  const clock = usePreviewClock(
+    timings,
+    totalSec,
+    activeBeatHint,
+    resolvedTimeline.acts
+  );
 
   const activeBeatIndex = useMemo(() => {
     for (let i = timings.length - 1; i >= 0; i--) {
@@ -392,7 +399,15 @@ export function useEpisodeStudio(
       showToast(`Оновлено налаштування сцени «${updated.title ?? updated.id}»`);
     },
     addScene: () => {
-      const { scene: newScene, firstLineId } = buildNewSceneTemplate(scenes.length + 1);
+      const firstCastEntry = currentScene.cast[0];
+      const firstCastId =
+        (typeof firstCastEntry === "string" ? firstCastEntry : firstCastEntry?.id) ??
+        currentScene.lines[0]?.who ??
+        "ray";
+      const { scene: newScene, firstLineId } = buildNewSceneTemplate(
+        getNextSceneNumber(scenes),
+        { bg: currentScene.bg, characterId: firstCastId }
+      );
       const nextScenes = [...scenes, newScene];
       const nextEp: EpisodeDsl = { ...episode, scenes: nextScenes };
       const nextDirty = Array.from(new Set([...dirtyLines, firstLineId]));
@@ -404,9 +419,20 @@ export function useEpisodeStudio(
       showToast(`Додано «${newScene.title}»`);
     },
     addBeat: () => {
-      const newId = `l_${Date.now().toString(36)}`;
+      const newId = buildNextLineId(currentScene, safeSceneIdx);
+      const firstCastEntry = currentScene.cast[0];
+      const speaker =
+        (typeof firstCastEntry === "string" ? firstCastEntry : firstCastEntry?.id) ??
+        currentScene.lines[0]?.who ??
+        "ray";
       applySceneUpdate(
-        (sc) => ({ ...sc, lines: [...sc.lines, { id: newId, who: "kai", e: "calm", t: "Нова репліка персонажа..." }] }),
+        (sc) => ({
+          ...sc,
+          lines: [
+            ...sc.lines,
+            { id: newId, who: speaker, e: "calm", t: "Нова репліка персонажа..." },
+          ],
+        }),
         (prev) => Array.from(new Set([...prev, newId]))
       );
     },

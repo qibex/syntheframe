@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   applyActDt,
+  MIN_VIDEO_DURATION_SEC,
   buildScopedLineKey,
   computeDraggedActDt,
   resolveEpisodeTimeline,
@@ -110,6 +111,42 @@ describe("@syntheframe/dsl — resolveTimeline", () => {
     });
     // l2.end = 5.7 + новий dt 0.4 = 6.1
     expect(resolved.acts[2]?.startSec).toBe(6.1);
+  });
+
+  it("resolveEpisodeTimeline добирає outro-tail до мінімальної тривалості 61с, а довший контент не обрізає", () => {
+    const shortEp: EpisodeDsl = {
+      id: "ep_short",
+      title: "Короткий епізод",
+      bg: "lab_workbench",
+      cam: "wide",
+      cast: [{ id: "kai", slot: "center", flip: false }],
+      lines: [{ id: "l1", who: "kai", e: "calm", t: "Коротка репліка" }],
+      acts: [],
+    };
+    const shortTl = resolveEpisodeTimeline(shortEp, {
+      audioByLineId: { l1: 5.0 },
+      minDurationSec: MIN_VIDEO_DURATION_SEC,
+    });
+    expect(MIN_VIDEO_DURATION_SEC).toBe(61);
+    expect(shortTl.naturalDurationSec).toBe(5);
+    expect(shortTl.totalDurationSec).toBe(61);
+    expect(shortTl.outroStartSec).toBe(5);
+    expect(shortTl.outroDurationSec).toBe(56);
+    expect(shortTl.totalFrames).toBe(Math.ceil(61 * 24));
+
+    const longEp: EpisodeDsl = {
+      ...shortEp,
+      lines: [{ id: "l1", who: "kai", e: "calm", t: "Довга репліка" }],
+    };
+    const longTl = resolveEpisodeTimeline(longEp, {
+      audioByLineId: { l1: 70 },
+      minDurationSec: MIN_VIDEO_DURATION_SEC,
+    });
+    expect(longTl.naturalDurationSec).toBe(70);
+    expect(longTl.totalDurationSec).toBe(70);
+    expect(longTl.outroStartSec).toBeUndefined();
+    expect(longTl.outroDurationSec).toBe(0);
+    expect(longTl.totalFrames).toBe(Math.ceil(70 * 24));
   });
 
   it("resolveEpisodeTimeline зберігає межі сцен (bg/cast/cam) і простір імен для однакових line.id між сценами", () => {

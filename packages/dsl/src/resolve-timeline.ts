@@ -80,6 +80,9 @@ export interface ResolveTimelineOptions {
   audioByLineId?: Record<string, number | LineAudioMeta>;
 }
 
+/** Готове відео завжди має бути довшим за одну хвилину. */
+export const MIN_VIDEO_DURATION_SEC = 61;
+
 function round3(val: number): number {
   return Math.round(val * 1000) / 1000;
 }
@@ -260,10 +263,18 @@ export interface ResolvedSceneSegment {
 export interface ResolvedEpisodeTimeline extends ResolvedTimeline {
   sceneGapSec: number;
   scenes: ResolvedSceneSegment[];
+  /** Природна тривалість контенту до можливого outro-tail. */
+  naturalDurationSec: number;
+  /** Початок анімованого outro-tail, якщо контент коротший за мінімум. */
+  outroStartSec?: number;
+  /** Тривалість outro-tail у секундах (0 — без подовження). */
+  outroDurationSec: number;
 }
 
 export interface ResolveEpisodeTimelineOptions extends ResolveTimelineOptions {
   sceneGapSec?: number;
+  /** Мінімальна тривалість готового відео; коротший контент добирає outro-tail. */
+  minDurationSec?: number;
 }
 
 /**
@@ -303,6 +314,7 @@ export function resolveEpisodeTimeline(
   const lineGapSec = options.lineGapSec ?? 0.2;
   const sceneGapSec = options.sceneGapSec ?? 0.25;
   const audioMap = options.audioByLineId ?? {};
+  const minDurationSec = Math.max(0, options.minDurationSec ?? 0);
 
   const rawScenes = extractEpisodeScenes(episode);
   const segments: ResolvedSceneSegment[] = [];
@@ -413,7 +425,15 @@ export function resolveEpisodeTimeline(
     );
   });
 
-  const totalDurationSec = Math.max(0.5, round3(cursorSec));
+  const naturalDurationSec = Math.max(0.5, round3(cursorSec));
+  const totalDurationSec = Math.max(
+    naturalDurationSec,
+    round3(minDurationSec)
+  );
+  const hasOutro = totalDurationSec > naturalDurationSec + 0.001;
+  const outroDurationSec = hasOutro
+    ? round3(totalDurationSec - naturalDurationSec)
+    : 0;
 
   return {
     fps,
@@ -423,6 +443,9 @@ export function resolveEpisodeTimeline(
     lines: globalLines,
     acts: globalActs,
     directedActs: globalDirectedActs,
+    naturalDurationSec,
+    outroStartSec: hasOutro ? naturalDurationSec : undefined,
+    outroDurationSec,
     totalDurationSec,
     totalFrames: Math.ceil(totalDurationSec * fps),
   };

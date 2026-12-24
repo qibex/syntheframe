@@ -1,5 +1,11 @@
-import { useMemo, useState } from "react";
-import type { CharacterProfile, SceneDsl } from "@syntheframe/dsl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  MIN_VIDEO_DURATION_SEC,
+  buildScopedLineKey,
+  resolveEpisodeTimeline,
+  type CharacterProfile,
+  type SceneDsl,
+} from "@syntheframe/dsl";
 import { AssetsScreen } from "./components/assets/AssetsScreen";
 import { ScriptEditorColumn } from "./components/editor/ScriptEditorColumn";
 import { HyperFramesPreview } from "./components/preview/HyperFramesPreview";
@@ -20,7 +26,10 @@ import { SceneSetupModal } from "./features/editor/SceneSetupModal";
 import { SkillsScreen } from "./features/skills/SkillsScreen";
 import { useAssetsLibrary } from "./hooks/useAssetsLibrary";
 import { useEpisodeStudio } from "./hooks/useEpisodeStudio";
+import { useLiveCreationState } from "./hooks/useLiveCreationState";
 import { useRenderQueue } from "./hooks/useRenderQueue";
+import { getNextSceneNumber } from "./lib/episode-helpers";
+import type { RenderJobItem } from "./lib/projects-queue-api";
 
 export function App() {
   const [activeSection, setActiveSection] =
@@ -52,6 +61,17 @@ export function App() {
       "gemini-3.8-flash-tts"
   );
   const [vaApiEnabled, setVaApiEnabled] = useState(true);
+  const [liveCreationEnabled, setLiveCreationEnabled] = useState(() => {
+    const saved = window.localStorage.getItem("syntheframe:liveCreationView");
+    return saved !== "0";
+  });
+  const [completedResultJobId, setCompletedResultJobId] = useState<string | null>(
+    null
+  );
+  const knownJobStatusRef = useRef<Map<string, RenderJobItem["status"]>>(
+    new Map()
+  );
+  const lastFollowedLiveSceneRef = useRef<number | null>(null);
 
   const renderTtsConfig = useMemo(
     () => ({
@@ -73,6 +93,156 @@ export function App() {
   );
   const activeRenderJob =
     queue.jobs.find((j) => j.status === "running" || j.status === "queued") ?? null;
+  const currentEpisodeActiveJob = useMemo(
+    () =>
+      queue.jobs.find(
+        (j) =>
+          j.episode_id === studio.episode.id &&
+          (j.status === "running" || j.status === "queued")
+      ) ?? null,
+    [queue.jobs, studio.episode.id]
+  );
+  const activeRenderJobId = currentEpisodeActiveJob?.id ?? null;
+  const liveTimeline = useMemo(
+    () =>
+      activeRenderJobId
+        ? resolveEpisodeTimeline(studio.episode, {
+            fps: 24,
+            lineGapSec: 0.2,
+            sceneGapSec: 0.25,
+            audioByLineId: studio.audioCache,
+            minDurationSec: MIN_VIDEO_DURATION_SEC,
+          })
+        : null,
+    [activeRenderJobId, studio.episode, studio.audioCache]
+  );
+  const liveState = useLiveCreationState(
+    currentEpisodeActiveJob,
+    liveTimeline,
+    liveCreationEnabled
+  );
+  const liveSceneIndex = liveState?.sceneIndex ?? null;
+  const liveSegment =
+    liveState && liveTimeline
+      ? liveTimeline.scenes[liveState.sceneIndex] ??
+        liveTimeline.scenes[0] ??
+        null
+      : null;
+
+  useEffect(() => {
+    if (!liveCreationEnabled || liveSceneIndex === null) {
+      lastFollowedLiveSceneRef.current = null;
+      return;
+    }
+    // Перемикаємо сцену лише коли її змінює сам live-процес, не заважаючи
+    // користувачу вручну переглядати інші сцени під час рендеру.
+    if (lastFollowedLiveSceneRef.current === liveSceneIndex) return;
+    lastFollowedLiveSceneRef.current = liveSceneIndex;
+    if (liveSceneIndex < 0 || liveSceneIndex >= studio.scenes.length) return;
+    if (liveSceneIndex !== studio.activeSceneIndex) {
+      studio.selectScene(liveSceneIndex);
+    }
+    // studio.selectScene навмисно не в списку: він перестворюється щорендеру.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    liveCreationEnabled,
+    liveSceneIndex,
+    studio.activeSceneIndex,
+    studio.scenes.length,
+  ]);
+
+  useEffect(() => {
+    setCompletedResultJobId(null);
+  }, [studio.episode.id]);
+
+  useEffect(() => {
+    const previous = knownJobStatusRef.current;
+    let newlyCompletedId: string | null = null;
+    for (const job of queue.jobs) {
+      const oldStatus = previous.get(job.id);
+      if (
+        job.episode_id === studio.episode.id &&
+        job.status === "completed" &&
+        oldStatus !== undefined &&
+        oldStatus !== "completed"
+      ) {
+        newlyCompletedId = job.id;
+      }
+      previous.set(job.id, job.status);
+    }
+    const activeCurrent = queue.jobs.find(
+      (j) =>
+        j.episode_id === studio.episode.id &&
+        (j.status === "running" || j.status === "queued")
+    );
+    if (activeCurrent) {
+      setCompletedResultJobId(null);
+      return;
+    }
+    if (newlyCompletedId) {
+      setCompletedResultJobId(newlyCompletedId);
+    }
+  }, [queue.jobs, studio.episode.id]);
+
+  const liveRevealedLineIds = useMemo(() => {
+    if (!liveState) return undefined;
+    const keys = new Set(liveState.revealedLineKeys);
+    return new Set(
+      studio.currentScene.lines
+        .filter((line) =>
+          keys.has(buildScopedLineKey(studio.currentScene.id, line.id))
+        )
+        .map((line) => line.id)
+    );
+  }, [liveState, studio.currentScene]);
+
+  const liveActiveLocalLineId =
+    liveState && liveState.sceneId === studio.currentScene.id
+      ? liveState.localLineId
+      : null;
+
+  const previewScene = liveSegment?.scene ?? studio.currentScene;
+  const previewTimeline =
+    liveSegment?.localTimeline ?? studio.resolvedTimeline;
+  const previewTotalSec = liveSegment?.durationSec ?? studio.totalSec;
+  const previewTimeSec =
+    liveSegment && liveState
+      ? Math.max(
+          0,
+          Math.min(
+            liveSegment.durationSec,
+            liveState.previewTimeSec - liveSegment.startSec
+          )
+        )
+      : studio.currentTimeSec;
+  const previewIsPlaying = liveState
+    ? liveState.status === "running"
+    : studio.isPlaying;
+  const previewActiveTiming = liveSegment
+    ? previewTimeline.lines.find(
+        (line) => line.lineId === liveState?.localLineId
+      ) ?? undefined
+    : studio.activeTiming;
+  const previewActiveLine = liveSegment
+    ? previewActiveTiming
+      ? previewScene.lines.find((line) => line.id === previewActiveTiming.lineId)
+      : undefined
+    : studio.activeLine;
+
+  const newResultJob = useMemo(() => {
+    if (!liveCreationEnabled || !completedResultJobId) return null;
+    return (
+      queue.jobs.find(
+        (job) =>
+          job.id === completedResultJobId && job.status === "completed"
+      ) ?? null
+    );
+  }, [liveCreationEnabled, completedResultJobId, queue.jobs]);
+
+  const nextSceneNumber = useMemo(
+    () => getNextSceneNumber(studio.scenes),
+    [studio.scenes]
+  );
 
   const voiceByCharId = useMemo<Record<string, string>>(
     () =>
@@ -98,6 +268,18 @@ export function App() {
   function handleChangeGeminiTtsModel(next: string) {
     setGeminiTtsModel(next);
     window.localStorage.setItem("syntheframe:geminiTtsModel", next);
+  }
+
+  function handleToggleLiveCreation() {
+    setCompletedResultJobId(null);
+    setLiveCreationEnabled((prev) => {
+      const next = !prev;
+      window.localStorage.setItem(
+        "syntheframe:liveCreationView",
+        next ? "1" : "0"
+      );
+      return next;
+    });
   }
 
   async function handleCopyAiStudioPrompt(prompt: string) {
@@ -130,10 +312,14 @@ export function App() {
     setSceneModalState((prev) => ({ ...prev, open: false }));
   }
 
-  async function handleQueueRender(episodeId = studio.episode.id) {
+  async function handleQueueRender(
+    episodeId = studio.episode.id,
+    nextSection: StudioNavSection | null = "queue"
+  ) {
+    setCompletedResultJobId(null);
     const ok = await queue.enqueueEpisode(episodeId);
-    if (ok) {
-      setActiveSection("queue");
+    if (ok && nextSection) {
+      setActiveSection(nextSection);
     }
   }
 
@@ -153,7 +339,7 @@ export function App() {
         activeRenderJob={activeRenderJob}
         onOpenQueue={() => setActiveSection("queue")}
         onSyncAllDirty={() => void studio.syncAllDirty()}
-        onRenderMp4={() => void handleQueueRender(studio.episode.id)}
+        onRenderMp4={() => void handleQueueRender(studio.episode.id, "editor")}
       />
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -200,24 +386,28 @@ export function App() {
                 onRemoveAct={studio.removeAct}
                 onSyncBeat={(lineId) => void studio.syncBeatCache(lineId)}
                 onTogglePlayBeat={studio.togglePlayBeat}
+                liveActiveLineId={liveActiveLocalLineId}
+                liveRevealedLineIds={liveRevealedLineIds}
+                livePhaseLabel={liveState?.phaseLabel ?? null}
+                liveActiveWord={liveState?.activeWord ?? null}
               />
 
               <SyncTimelineDrawer
-                timeline={studio.resolvedTimeline}
-                currentTimeSec={studio.currentTimeSec}
+                timeline={previewTimeline}
+                currentTimeSec={previewTimeSec}
                 onSeek={studio.seekTo}
                 onUpdateActDt={studio.updateActDt}
               />
             </div>
 
             <HyperFramesPreview
-              scene={studio.currentScene}
-              resolvedTimeline={studio.resolvedTimeline}
-              activeLine={studio.activeLine}
-              activeTiming={studio.activeTiming}
-              currentTimeSec={studio.currentTimeSec}
-              totalTimeSec={studio.totalSec}
-              isPlaying={studio.isPlaying}
+              scene={previewScene}
+              resolvedTimeline={previewTimeline}
+              activeLine={previewActiveLine}
+              activeTiming={previewActiveTiming}
+              currentTimeSec={previewTimeSec}
+              totalTimeSec={previewTotalSec}
+              isPlaying={previewIsPlaying}
               subtitles={studio.subtitles}
               rigsById={assets.rigsById}
               customPresets={assets.library.customPresets}
@@ -227,6 +417,12 @@ export function App() {
               onPrevBeat={studio.prevBeat}
               onNextBeat={studio.nextBeat}
               onSeek={studio.seekTo}
+              liveCreationEnabled={liveCreationEnabled}
+              onToggleLiveCreation={handleToggleLiveCreation}
+              liveCreation={liveState}
+              resultJob={newResultJob}
+              renderBaseUrl={queue.baseUrl}
+              onDismissResult={() => setCompletedResultJobId(null)}
             />
           </div>
         )}
@@ -282,7 +478,7 @@ export function App() {
         open={sceneModalState.open}
         mode={sceneModalState.mode}
         initialScene={studio.currentScene}
-        nextSceneNumber={studio.scenes.length + 1}
+        nextSceneNumber={nextSceneNumber}
         library={assets.library}
         onReloadLibrary={assets.reload}
         onClose={() => setSceneModalState((prev) => ({ ...prev, open: false }))}
@@ -297,6 +493,8 @@ export function App() {
         geminiApiKey={geminiApiKey}
         geminiTtsModel={geminiTtsModel}
         vaApiEnabled={vaApiEnabled}
+        liveCreationEnabled={liveCreationEnabled}
+        onToggleLiveCreation={handleToggleLiveCreation}
         onChangeTtsProvider={handleChangeTtsProvider}
         onChangeGeminiApiKey={handleChangeGeminiApiKey}
         onChangeGeminiTtsModel={handleChangeGeminiTtsModel}

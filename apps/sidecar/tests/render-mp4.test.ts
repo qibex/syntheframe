@@ -2,11 +2,16 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, rmSync } from "node:fs";
 import { createDatabase, seedDefaultStudioData } from "../src/db/client";
 import { createApiHandler } from "../src/routes/api";
-import { SingleThreadRenderQueue } from "../src/services/render-worker";
+import { resolveMinRenderDurationSec, SingleThreadRenderQueue } from "../src/services/render-worker";
+import { MIN_VIDEO_DURATION_SEC } from "@syntheframe/dsl";
 
 describe("@syntheframe/sidecar — Однопотокова черга рендеру та експорт 9:16 MP4", () => {
   it("створює новий епізод, ставить у чергу (1 потік) і генерує валідний 1080x1920 24fps .mp4 (-14 LUFS)", async () => {
     const tmpBase = `/tmp/sf-render-e2e-${Date.now()}`;
+    expect(resolveMinRenderDurationSec()).toBe(MIN_VIDEO_DURATION_SEC);
+    // e2e перевіряє механіку рендеру без 6-хвилинного 61-секундного полотна.
+    process.env.SYNTHEFRAME_MIN_RENDER_DURATION_SEC = "0";
+    expect(resolveMinRenderDurationSec()).toBe(0);
     process.env.SYNTHEFRAME_CACHE_DIR = `${tmpBase}/cache`;
     process.env.SYNTHEFRAME_RENDERS_DIR = `${tmpBase}/renders`;
 
@@ -150,6 +155,7 @@ describe("@syntheframe/sidecar — Однопотокова черга ренд�
     } finally {
       delete process.env.SYNTHEFRAME_CACHE_DIR;
       delete process.env.SYNTHEFRAME_RENDERS_DIR;
+      delete process.env.SYNTHEFRAME_MIN_RENDER_DURATION_SEC;
       db.close();
       rmSync(tmpBase, { recursive: true, force: true });
     }

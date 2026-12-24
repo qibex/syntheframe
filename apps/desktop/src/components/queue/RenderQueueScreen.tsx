@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Film, FolderOpen, Play, XCircle } from "lucide-react";
 import type { RenderJobItem } from "../../lib/projects-queue-api";
 import { RenderPipelineSteps } from "./RenderPipelineSteps";
@@ -27,8 +27,26 @@ export function RenderQueueScreen({
   const [logsOpen, setLogsOpen] = useState(true);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
 
+  const activeJob =
+    jobs.find((j) => j.status === "running" || j.status === "queued") ?? null;
+  const activeJobId = activeJob?.id ?? null;
+  const newestJobId = jobs[0]?.id ?? null;
+
+  useEffect(() => {
+    if (activeJobId) {
+      setSelectedJobId(activeJobId);
+      return;
+    }
+    setSelectedJobId((prev) =>
+      prev && jobs.some((j) => j.id === prev) ? prev : newestJobId
+    );
+  }, [activeJobId, newestJobId, jobs]);
+
   const inspectedJob =
-    jobs.find((j) => j.id === selectedJobId) ?? jobs[0] ?? null;
+    (activeJobId ? jobs.find((j) => j.id === activeJobId) : null) ??
+    jobs.find((j) => j.id === selectedJobId) ??
+    jobs[0] ??
+    null;
   const otherJobs = inspectedJob
     ? jobs.filter((j) => j.id !== inspectedJob.id)
     : [];

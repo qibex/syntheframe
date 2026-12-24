@@ -1,4 +1,5 @@
 import {
+  MIN_VIDEO_DURATION_SEC,
   SAMPLE_EPISODE_DSL,
   estimateEpisodeTokens,
   type EpisodeDsl,
@@ -72,7 +73,7 @@ export async function fetchEpisodesList(): Promise<EpisodeSummaryItem[]> {
         title: SAMPLE_EPISODE_DSL.title ?? "Еп. 14 — Розумний тостер",
         status: "voiced",
         estimated_tokens: estimateEpisodeTokens(SAMPLE_EPISODE_DSL),
-        duration_sec: 24.8,
+        duration_sec: MIN_VIDEO_DURATION_SEC,
         output_mp4_path: null,
         updated_at: new Date().toISOString(),
         dsl: SAMPLE_EPISODE_DSL,

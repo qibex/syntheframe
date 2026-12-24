@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { AbsoluteWordTiming, SubtitleConfig } from "@syntheframe/dsl";
 
 export interface SubtitleOverlayProps {
@@ -12,10 +13,21 @@ export interface SubtitleOverlayProps {
 const POSITION_CLASSES: Record<SubtitleConfig["position"], string> = {
   top: "top-12",
   center: "top-1/2 -translate-y-1/2",
-  // Safe Zone 9:16: нижній пояс (84–89% висоти, MarginV ~220px @1920),
+  // Safe Zone 9:16: нижній пояс (≈88% висоти, MarginV 230px @1920),
   // значно нижче підборідь/облич персонажів і вище нижнього бару Shorts/TikTok.
-  bottom: "bottom-[11.5%]",
+  bottom: "bottom-[12%]",
 };
+
+function easeOutCubic(x: number): number {
+  return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+}
+
+function activeWordPopStyle(ageSec: number): CSSProperties {
+  const p = Math.min(1, Math.max(0, ageSec / 0.26));
+  const scale = 1 + 0.2 * Math.pow(1 - p, 2);
+  const lift = -2.4 * (1 - easeOutCubic(p));
+  return { transform: `translateY(${lift.toFixed(2)}px) scale(${scale.toFixed(3)})` };
+}
 
 function resolveActiveWordIndex(
   tokens: string[],
@@ -58,6 +70,10 @@ export function SubtitleOverlay({
     currentTimeSec,
     words
   );
+  const activeWordStartSec =
+    words && words[activeIdx] ? words[activeIdx]!.absStartSec : currentTimeSec;
+  const activeAgeSec = Math.max(0, currentTimeSec - activeWordStartSec);
+  const activePopStyle = activeWordPopStyle(activeAgeSec);
   const chunkSize = 4;
   const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
   const visibleWords = tokens.slice(chunkStart, chunkStart + chunkSize);
@@ -66,7 +82,7 @@ export function SubtitleOverlay({
   if (config.style === "comic") {
     return (
       <div
-        className={`pointer-events-none absolute inset-x-2 ${posClass} flex justify-center transition-all duration-150`}
+        className={`pointer-events-none absolute inset-x-2 ${posClass} flex justify-center`}
       >
         <div
           className="-rotate-1 rounded-xl border-2 border-canvas bg-white px-2.5 py-1 text-center shadow-xl"
@@ -82,7 +98,7 @@ export function SubtitleOverlay({
               return (
                 <span
                   key={`${globalIdx}-${word}`}
-                  className="mx-0.5 inline-block transition-transform duration-100"
+                  className="mx-0.5 inline-block"
                   style={
                     isCurrent
                       ? {
@@ -90,7 +106,7 @@ export function SubtitleOverlay({
                           color: "#0A0A0C",
                           padding: "0 3px",
                           borderRadius: "4px",
-                          transform: "scale(1.05)",
+                          ...activePopStyle,
                         }
                       : undefined
                   }
@@ -108,7 +124,7 @@ export function SubtitleOverlay({
   if (config.style === "minimal") {
     return (
       <div
-        className={`pointer-events-none absolute inset-x-2.5 ${posClass} flex justify-center transition-all duration-150`}
+        className={`pointer-events-none absolute inset-x-2.5 ${posClass} flex justify-center`}
       >
         <p className="rounded-lg bg-black/72 px-2 py-1 text-center text-[11px] leading-snug font-medium text-white backdrop-blur-md">
           {visibleWords.map((word, idx) => {
@@ -117,10 +133,10 @@ export function SubtitleOverlay({
             return (
               <span
                 key={`${globalIdx}-${word}`}
-                className="mx-0.5 inline-block transition-colors duration-100"
+                className="mx-0.5 inline-block"
                 style={
                   isCurrent
-                    ? { color: config.highlightColor, fontWeight: 700 }
+                    ? { color: config.highlightColor, fontWeight: 700, ...activePopStyle }
                     : undefined
                 }
               >
@@ -135,7 +151,7 @@ export function SubtitleOverlay({
 
   return (
     <div
-      className={`pointer-events-none absolute inset-x-2 ${posClass} flex justify-center transition-all duration-150`}
+      className={`pointer-events-none absolute inset-x-2 ${posClass} flex justify-center`}
     >
       <p
         className="rounded-lg bg-canvas/75 px-2.5 py-1 text-center font-display text-sm leading-tight font-bold tracking-tight text-white backdrop-blur-xs"
@@ -150,10 +166,10 @@ export function SubtitleOverlay({
           return (
             <span
               key={`${globalIdx}-${word}`}
-              className="mx-0.5 inline-block transition-transform duration-100"
+              className="mx-0.5 inline-block"
               style={
                 isCurrent
-                  ? { color: config.highlightColor, transform: "scale(1.06)" }
+                  ? { color: config.highlightColor, ...activePopStyle }
                   : undefined
               }
             >

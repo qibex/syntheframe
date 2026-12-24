@@ -26,6 +26,10 @@ export interface BeatCardProps {
   isPlayingBeat: boolean;
   isDirty: boolean;
   isSyncing: boolean;
+  isLiveActive?: boolean;
+  isLiveRevealed?: boolean;
+  livePhaseLabel?: string | null;
+  liveActiveWord?: string | null;
   syncArtifact?: BeatSyncArtifact;
   canDelete: boolean;
   acts: IndexedAct[];
@@ -55,6 +59,10 @@ export function BeatCard({
   isPlayingBeat,
   isDirty,
   isSyncing,
+  isLiveActive = false,
+  isLiveRevealed = true,
+  livePhaseLabel = null,
+  liveActiveWord = null,
   syncArtifact,
   canDelete,
   acts,
@@ -126,11 +134,13 @@ export function BeatCard({
   return (
     <article
       onClick={onSelect}
-      className={`studio-card-specular group/card flex cursor-pointer flex-col gap-1.5 rounded-xl px-3 py-2.5 transition-colors duration-150 ${
-        isActive
-          ? "bg-surface-elevated ring-1 ring-primary/45"
-          : "bg-surface hover:bg-surface-elevated/85"
-      }`}
+      className={`studio-card-specular group/card flex cursor-pointer flex-col gap-1.5 rounded-xl px-3 py-2.5 transition-all duration-200 ${
+        isLiveActive
+          ? "bg-surface-elevated ring-2 ring-primary/75 shadow-[0_0_24px_rgba(62,144,255,0.24)]"
+          : isActive
+            ? "bg-surface-elevated ring-1 ring-primary/45"
+            : "bg-surface hover:bg-surface-elevated/85"
+      } ${isLiveRevealed ? "" : "opacity-45 saturate-50"}`}
     >
       <header className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -157,6 +167,12 @@ export function BeatCard({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {isLiveActive && livePhaseLabel && (
+            <span className="inline-flex max-w-[130px] items-center gap-1 rounded-full bg-primary-container px-1.5 py-0.5 text-[9px] font-semibold text-on-primary-container ring-1 ring-primary/40">
+              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-primary" />
+              <span className="truncate">{livePhaseLabel}</span>
+            </span>
+          )}
           {canDelete && (
             <button
               type="button"
@@ -257,6 +273,8 @@ export function BeatCard({
             isSyncing={isSyncing}
             syncArtifact={syncArtifact}
             isPlayingBeat={isPlayingBeat}
+            isLiveActive={isLiveActive}
+            liveActiveWord={liveActiveWord}
             speakerNameUk={profile.nameUk}
             onTogglePlayBeat={onTogglePlayBeat}
             onSyncBeat={onSyncBeat}

@@ -60,8 +60,8 @@ export function CreateCharacterDrawer({
   const [tab, setTab] = useState<BuilderTab>(1);
   const [nameUk, setNameUk] = useState(editingRig?.nameUk ?? "");
   const [customId, setCustomId] = useState(editingRig?.id ?? "");
-  const [rigFormat, setRigFormat] = useState<"png" | "svg">(
-    editingRig?.format === "svg" ? "svg" : "png"
+  const [rigFormat, setRigFormat] = useState<"png" | "svg" | "hybrid">(
+    editingRig?.format ?? "png"
   );
   const [archetype, setArchetype] = useState<"human" | "robot">(
     editingRig?.archetype === "robot" ? "robot" : "human"

@@ -115,6 +115,53 @@ describe("@syntheframe/sidecar — Спринт 1/2: голоси, кеш, ви�
     db.close();
   });
 
+  it("створює епізод із канонічними id сцен/реплік і реальними асетами з БД", async () => {
+    const db = createDatabase(":memory:");
+    seedDefaultStudioData(db);
+    const handler = createApiHandler(db, ":memory:");
+
+    const res = await handler(
+      new Request("http://127.0.0.1:4317/api/episodes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "P2 канонічні id" }),
+      })
+    );
+    expect(res.status).toBe(201);
+    const body = (await res.json()) as {
+      episode: {
+        dsl: {
+          scenes: Array<{
+            id: string;
+            bg: string;
+            cast: Array<{ id: string } | string>;
+            lines: Array<{ id: string }>;
+          }>;
+        };
+        dirtyLines: string[];
+      };
+    };
+    const scene = body.episode.dsl.scenes[0]!;
+    expect(scene.id).toBe("sc_01");
+    expect(scene.lines.map((l) => l.id)).toEqual(["s01_l1", "s01_l2"]);
+    expect(body.episode.dirtyLines).toEqual(["s01_l1", "s01_l2"]);
+
+    const charIds = (db
+      .query<{ meta_json: string }, []>("SELECT meta_json FROM assets WHERE kind = 'character'")
+      .all() as Array<{ meta_json: string }>)
+      .map((row) => (JSON.parse(row.meta_json) as { id: string }).id);
+    const firstCast = scene.cast[0];
+    const firstCastId = typeof firstCast === "string" ? firstCast : firstCast!.id;
+    expect(charIds).toContain(firstCastId);
+
+    const bgIds = (db
+      .query<{ meta_json: string }, []>("SELECT meta_json FROM assets WHERE kind = 'background'")
+      .all() as Array<{ meta_json: string }>)
+      .map((row) => (JSON.parse(row.meta_json) as { id: string }).id);
+    expect(bgIds).toContain(scene.bg);
+    db.close();
+  });
+
   it("нормалізує абсолютні localhost URL у rig.json до відносних /api/media/...", () => {
     const kai = getDefaultRigById("kai");
     const dirty = CharacterRigSchema.parse({

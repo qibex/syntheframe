@@ -2,6 +2,7 @@ import type { Database } from "bun:sqlite";
 import { existsSync } from "node:fs";
 import { dirname } from "node:path";
 import {
+  MIN_VIDEO_DURATION_SEC,
   estimateEpisodeTokens,
   type EpisodeDsl,
 } from "@syntheframe/dsl";
@@ -39,61 +40,81 @@ export async function handleQueueAndProjectsRoutes(
     const title =
       body.title?.trim() || `Еп. ${epNum} — Нічний експеримент`;
 
+    const charRows = db
+      .query<{ meta_json: string }, []>(
+        "SELECT meta_json FROM assets WHERE kind = 'character' ORDER BY name ASC LIMIT 2"
+      )
+      .all();
+    const dbCharIds = charRows
+      .map((row) => {
+        try {
+          const meta = JSON.parse(row.meta_json) as { id?: string };
+          return typeof meta.id === "string" ? meta.id.trim() : "";
+        } catch {
+          return "";
+        }
+      })
+      .filter(Boolean);
+    const firstCharId = dbCharIds[0] || "ray";
+    const secondCharId = dbCharIds[1] || firstCharId;
+
+    const bgRow = db
+      .query<{ meta_json: string }, []>(
+        "SELECT meta_json FROM assets WHERE kind = 'background' ORDER BY name ASC LIMIT 1"
+      )
+      .get();
+    let firstBgId = "lab_workbench";
+    if (bgRow) {
+      try {
+        const meta = JSON.parse(bgRow.meta_json) as { id?: string };
+        if (typeof meta.id === "string" && meta.id.trim()) firstBgId = meta.id.trim();
+      } catch {
+        // fallback на lab_workbench
+      }
+    }
+
+    const line1Id = "s01_l1";
+    const line2Id = "s01_l2";
+    const cast = [
+      { id: firstCharId, slot: "left" as const, flip: false },
+      { id: secondCharId, slot: "right" as const, flip: true },
+    ];
+    const lines = [
+      {
+        id: line1Id,
+        who: firstCharId,
+        e: "calm" as const,
+        t: "Камера пише? Перевіряємо новий вертикальний епізод.",
+      },
+      {
+        id: line2Id,
+        who: secondCharId,
+        e: "joy" as const,
+        t: "Звук у нормі, можна запускати автоматичний рендер!",
+      },
+    ];
+    const acts = [
+      { id: "a1", at: line1Id, dt: 0, dur: 0.6, do: "cam" as const, shot: "zoom_in" as const, target: firstCharId },
+      { id: "a2", at: `after:${line1Id}`, dt: 0.1, dur: 0.4, do: "sfx" as const, sound: "whoosh", gain: 0.9 },
+    ];
+
     const dsl: EpisodeDsl = {
       id: epId,
       title,
-      bg: "lab_workbench",
+      bg: firstBgId,
       cam: "wide",
-      cast: [
-        { id: "kai", slot: "left", flip: false },
-        { id: "mira", slot: "right", flip: true },
-      ],
-      lines: [
-        {
-          id: "l1",
-          who: "kai",
-          e: "calm",
-          t: "Камера пише? Перевіряємо новий вертикальний епізод.",
-        },
-        {
-          id: "l2",
-          who: "mira",
-          e: "joy",
-          t: "Звук у нормі, можна запускати автоматичний рендер!",
-        },
-      ],
-      acts: [
-        { id: "a1", at: "l1", dt: 0, dur: 0.6, do: "cam", shot: "zoom_in", target: "kai" },
-        { id: "a2", at: "after:l1", dt: 0.1, dur: 0.4, do: "sfx", sound: "whoosh", gain: 0.9 },
-      ],
+      cast,
+      lines,
+      acts,
       scenes: [
         {
           id: "sc_01",
           title: "Сцена 01",
-          bg: "lab_workbench",
+          bg: firstBgId,
           cam: "wide",
-          cast: [
-            { id: "kai", slot: "left", flip: false },
-            { id: "mira", slot: "right", flip: true },
-          ],
-          lines: [
-            {
-              id: "l1",
-              who: "kai",
-              e: "calm",
-              t: "Камера пише? Перевіряємо новий вертикальний епізод.",
-            },
-            {
-              id: "l2",
-              who: "mira",
-              e: "joy",
-              t: "Звук у нормі, можна запускати автоматичний рендер!",
-            },
-          ],
-          acts: [
-            { id: "a1", at: "l1", dt: 0, dur: 0.6, do: "cam", shot: "zoom_in", target: "kai" },
-            { id: "a2", at: "after:l1", dt: 0.1, dur: 0.4, do: "sfx", sound: "whoosh", gain: 0.9 },
-          ],
+          cast,
+          lines,
+          acts,
         },
       ],
       subtitles: {
@@ -107,14 +128,15 @@ export async function handleQueueAndProjectsRoutes(
     const tokens = estimateEpisodeTokens(dsl);
     db.query(
       `INSERT INTO episodes (id, project_id, title, status, dsl_json, dirty_lines_json, estimated_tokens, duration_sec)
-       VALUES (?1, ?2, ?3, 'draft', ?4, ?5, ?6, 4.8)`
+       VALUES (?1, ?2, ?3, 'draft', ?4, ?5, ?6, ?7)`
     ).run(
       epId,
       projectId,
       title,
       JSON.stringify(dsl),
-      JSON.stringify(["l1", "l2"]),
-      tokens
+      JSON.stringify([line1Id, line2Id]),
+      tokens,
+      MIN_VIDEO_DURATION_SEC
     );
 
     return jsonResponse({
@@ -125,9 +147,9 @@ export async function handleQueueAndProjectsRoutes(
         title,
         status: "draft",
         estimated_tokens: tokens,
-        duration_sec: 4.8,
+        duration_sec: MIN_VIDEO_DURATION_SEC,
         dsl,
-        dirtyLines: ["l1", "l2"],
+        dirtyLines: [line1Id, line2Id],
       },
     }, 201);
   }

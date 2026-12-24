@@ -10,6 +10,8 @@ export interface WaveformPreviewProps {
   isSyncing: boolean;
   syncArtifact?: BeatSyncArtifact;
   isPlayingBeat: boolean;
+  isLiveActive?: boolean;
+  liveActiveWord?: string | null;
   speakerNameUk: string;
   onTogglePlayBeat: () => void;
   onSyncBeat: () => void;
@@ -23,6 +25,8 @@ export function WaveformPreview({
   isSyncing,
   syncArtifact,
   isPlayingBeat,
+  isLiveActive = false,
+  liveActiveWord = null,
   speakerNameUk,
   onTogglePlayBeat,
   onSyncBeat,
@@ -35,7 +39,11 @@ export function WaveformPreview({
 
   return (
     <div
-      className="flex flex-wrap items-center gap-1.5"
+      className={`flex flex-wrap items-center gap-1.5 ${
+        isLiveActive
+          ? "rounded-xl bg-primary-container/35 p-0.5 ring-1 ring-primary/30"
+          : ""
+      }`}
       onClick={(e) => e.stopPropagation()}
     >
       {isDirty || !syncArtifact ? (
@@ -97,20 +105,27 @@ export function WaveformPreview({
         <div className="flex h-3.5 items-center gap-0.5" aria-hidden="true">
           {peaks.map((peak, idx) => {
             const heightPx = Math.max(2, Math.round(peak * 14));
-            const barClass = isDirty
-              ? idx < peaks.length / 2
-                ? "bg-warning/75"
-                : "bg-outline"
-              : isPlayingBeat
-                ? "bg-primary"
-                : hasRealAudio
-                  ? "bg-primary/85"
-                  : "bg-outline";
+            const barClass = isLiveActive
+              ? idx % 2 === 0
+                ? "bg-primary animate-pulse"
+                : "bg-secondary"
+              : isDirty
+                ? idx < peaks.length / 2
+                  ? "bg-warning/75"
+                  : "bg-outline"
+                : isPlayingBeat
+                  ? "bg-primary"
+                  : hasRealAudio
+                    ? "bg-primary/85"
+                    : "bg-outline";
             return (
               <span
                 key={idx}
                 className={`w-0.5 rounded-full transition-all duration-150 ${barClass}`}
-                style={{ height: `${heightPx}px` }}
+                style={{
+                  height: `${heightPx}px`,
+                  animationDelay: isLiveActive ? `${idx * 55}ms` : undefined,
+                }}
               />
             );
           })}
@@ -124,6 +139,12 @@ export function WaveformPreview({
           {durationSec.toFixed(1)}с
         </span>
       </div>
+
+      {isLiveActive && liveActiveWord && (
+        <span className="max-w-[72px] truncate rounded-full bg-primary/15 px-1.5 py-0.5 text-[9px] font-medium text-primary ring-1 ring-primary/25">
+          «{liveActiveWord}»
+        </span>
+      )}
     </div>
   );
 }

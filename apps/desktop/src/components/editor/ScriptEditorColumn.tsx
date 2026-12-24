@@ -48,6 +48,10 @@ export interface ScriptEditorColumnProps {
   onRemoveAct: (actIndex: number) => void;
   onSyncBeat: (lineId: string) => void;
   onTogglePlayBeat: (lineId: string, startSec: number) => void;
+  liveActiveLineId?: string | null;
+  liveRevealedLineIds?: Set<string>;
+  livePhaseLabel?: string | null;
+  liveActiveWord?: string | null;
 }
 
 export function ScriptEditorColumn({
@@ -81,6 +85,10 @@ export function ScriptEditorColumn({
   onRemoveAct,
   onSyncBeat,
   onTogglePlayBeat,
+  liveActiveLineId = null,
+  liveRevealedLineIds,
+  livePhaseLabel = null,
+  liveActiveWord = null,
 }: ScriptEditorColumnProps) {
   const currentScene = scenes[activeSceneIndex];
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -89,6 +97,14 @@ export function ScriptEditorColumn({
     const el = cardRefs.current[activeLineId];
     el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [activeLineId]);
+
+  useEffect(() => {
+    if (!liveActiveLineId) return;
+    cardRefs.current[liveActiveLineId]?.scrollIntoView({
+      block: "nearest",
+      behavior: "smooth",
+    });
+  }, [liveActiveLineId]);
 
   if (!currentScene) return null;
 
@@ -174,6 +190,18 @@ export function ScriptEditorColumn({
                 isPlayingBeat={playingLineId === line.id}
                 isDirty={dirtyLineIds.has(line.id)}
                 isSyncing={syncingLineIds.has(line.id)}
+                isLiveActive={liveActiveLineId === line.id}
+                isLiveRevealed={
+                  liveRevealedLineIds
+                    ? liveRevealedLineIds.has(line.id)
+                    : true
+                }
+                livePhaseLabel={
+                  liveActiveLineId === line.id ? livePhaseLabel : null
+                }
+                liveActiveWord={
+                  liveActiveLineId === line.id ? liveActiveWord : null
+                }
                 syncArtifact={audioCache[line.id]}
                 canDelete={currentScene.lines.length > 1}
                 acts={lineActs}

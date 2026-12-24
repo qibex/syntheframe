@@ -143,6 +143,10 @@ export async function fetchAssetsLibrary(): Promise<AssetsLibraryPayload> {
         ...c,
         rig: resolveRigMediaUrls(baseUrl, c.rig),
       })),
+      sfx: (data.sfx ?? []).map((sfx) => ({
+        ...sfx,
+        file_path: resolveMediaUrl(baseUrl, sfx.file_path) ?? sfx.file_path,
+      })),
       backgrounds: data.backgrounds.map((bg) => ({
         ...bg,
         file_path: resolveMediaUrl(baseUrl, bg.file_path) ?? bg.file_path,

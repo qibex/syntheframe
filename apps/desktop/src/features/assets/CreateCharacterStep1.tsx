@@ -12,7 +12,7 @@ export interface CreateCharacterStep1Props {
   nameUk: string;
   customId: string;
   effectiveId: string;
-  rigFormat: "png" | "svg";
+  rigFormat: "png" | "svg" | "hybrid";
   archetype: "human" | "robot";
   ttsVoice: string;
   slotFiles: Record<string, File>;
@@ -20,7 +20,7 @@ export interface CreateCharacterStep1Props {
   layerPresets: LayerPresetDef[];
   onChangeNameUk: (v: string) => void;
   onChangeCustomId: (v: string) => void;
-  onChangeRigFormat: (v: "png" | "svg") => void;
+  onChangeRigFormat: (v: "png" | "svg" | "hybrid") => void;
   onChangeArchetype: (v: "human" | "robot") => void;
   onChangeTtsVoice: (v: string) => void;
   onAssignSlotFile: (slotKey: string, file: File | null) => void;
@@ -161,11 +161,14 @@ export function CreateCharacterStep1({
           <span className="text-on-surface-variant">Тип ригу</span>
           <select
             value={rigFormat}
-            onChange={(e) => onChangeRigFormat(e.target.value as "png" | "svg")}
+            onChange={(e) =>
+              onChangeRigFormat(e.target.value as "png" | "svg" | "hybrid")
+            }
             className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-xs text-on-surface focus:border-primary focus:outline-none"
           >
             <option value="png">PNG-шари + Міміка</option>
             <option value="svg">SVG-вектор</option>
+            <option value="hybrid">Hybrid (SVG + PNG)</option>
           </select>
         </label>
 

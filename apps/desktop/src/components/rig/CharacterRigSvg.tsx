@@ -533,6 +533,22 @@ export function CharacterRigSvg({
 
     let renderedFace = false;
 
+    const waveRootIds = new Set<string>();
+    const layerById = new Map(rig.layers.map((l) => [l.id, l]));
+    for (const layer of structuralLayers) {
+      if (!WAVE_DEFORM_LAYERS.has(layer.id)) continue;
+      let parentId = layer.parent;
+      let nestedInWave = false;
+      while (parentId) {
+        if (WAVE_DEFORM_LAYERS.has(parentId)) {
+          nestedInWave = true;
+          break;
+        }
+        parentId = layerById.get(parentId)?.parent ?? null;
+      }
+      if (!nestedInWave) waveRootIds.add(layer.id);
+    }
+
     const renderLayerNode = (layer: (typeof structuralLayers)[number]): React.ReactNode => {
       const isHeadLayer = layer.id === "head" || layer.id === "head_base";
       const rect = isHeadLayer
@@ -559,7 +575,7 @@ export function CharacterRigSvg({
 
       if (isHeadLayer) renderedFace = true;
 
-      const applyWave = waveScale > 0 && WAVE_DEFORM_LAYERS.has(layer.id);
+      const applyWave = waveScale > 0 && waveRootIds.has(layer.id);
       const parentLayer = layer.parent
         ? rig.layers.find((l) => l.id === layer.parent)
         : undefined;

@@ -2,6 +2,7 @@ import type { Database } from "bun:sqlite";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
+  MIN_VIDEO_DURATION_SEC,
   EpisodeDslSchema,
   estimateEpisodeTokens,
   type EpisodeDsl,
@@ -361,13 +362,15 @@ export function createApiHandler(
           dsl.scenes && dsl.scenes.length > 0
             ? dsl.scenes.flatMap((s) => s.lines)
             : dsl.lines;
-        const approxDuration =
+        const approxDuration = Math.max(
+          MIN_VIDEO_DURATION_SEC,
           Math.round(
             allLines.reduce(
               (acc, l) => acc + Math.max(1.4, l.t.length * 0.055),
               0
             ) * 10
-          ) / 10;
+          ) / 10
+        );
 
         db.query(
           `UPDATE episodes

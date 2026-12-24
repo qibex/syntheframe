@@ -103,10 +103,12 @@ export function directSceneCamera(input: DirectorInput): CamAct[] {
 
     if (!manual) {
       if (idx === 0 || speakerChanged) {
-        // Shot / reverse shot на спікера (перша репліка — плавний наїзд із загального плану).
+        // Shot / reverse shot на спікера. Перша репліка стартує після короткого
+        // загального плану (dt = 0.8с), щоб камерні твіни не накладалися.
         out.push(
           autoCam({
             at: line.id,
+            dt: idx === 0 ? 0.8 : 0,
             dur: idx === 0 ? 0.8 : 0.18,
             shot: idx === 0 ? "zoom_in" : "whip",
             zoom: zooms.speaker,
@@ -141,11 +143,12 @@ export function directSceneCamera(input: DirectorInput): CamAct[] {
       if (line.durationSec > LONG_LINE_SEC) {
         // Анти-статика: повільний push-in протягом довгої репліки.
         const pushed = round3(currentZoom * SLOW_PUSH_RATIO);
+        const pushDelay = idx === 0 ? 1.6 : 0.4;
         out.push(
           autoCam({
             at: line.id,
-            dt: 0.4,
-            dur: round3(line.durationSec - 0.4),
+            dt: pushDelay,
+            dur: round3(Math.max(0.5, line.durationSec - pushDelay)),
             shot: "zoom",
             zoom: pushed,
             target: line.who,
@@ -156,10 +159,13 @@ export function directSceneCamera(input: DirectorInput): CamAct[] {
     }
 
     if (emotional && !manual) {
+      // Тряска починається після наїзду/whipe, не перетинаючись із ним.
+      const shakeDelay =
+        idx === 0 ? 1.1 : speakerChanged ? 0.3 : 0.3;
       out.push(
         autoCam({
           at: line.id,
-          dt: 0.05,
+          dt: shakeDelay,
           dur: 0.25,
           shot: "shake",
           p: 2,

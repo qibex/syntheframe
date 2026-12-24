@@ -61,9 +61,9 @@ export function generateHyperFramesAss(
   const hiBgr = hexToAssBgr(subCfg.highlightColor);
   const align =
     subCfg.position === "top" ? 8 : subCfg.position === "center" ? 5 : 2;
-  // Safe Zone 9:16: нижній пояс субтитрів (MarginV = 220px @1920, синхронно з bottom 11.5% у SubtitleOverlay),
+  // Safe Zone 9:16: нижній пояс субтитрів (MarginV = 230px @1920 ≈ 12%, синхронно з bottom-[12%] у SubtitleOverlay),
   // щоб текст ніколи не залазив на обличчя персонажів у середньому плані.
-  const marginV = subCfg.position === "center" ? 0 : 220;
+  const marginV = subCfg.position === "center" ? 0 : 230;
 
   const header = `[Script Info]
 Title: ${escapeAssText(episode.title ?? episode.id)}
@@ -121,7 +121,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           const formatted = chunk
             .map((w, idx) =>
               idx === wi
-                ? `{\\c${hiBgr}}${escapeAssText(w.word.toUpperCase())}{\\c&H00FFFFFF&}`
+                ? `{\\c${hiBgr}\\fscx118\\fscy118\\t(0,160,\\fscx100\\fscy100)}${escapeAssText(w.word.toUpperCase())}{\\c&H00FFFFFF&}`
                 : escapeAssText(w.word)
             )
             .join(" ");
@@ -158,7 +158,10 @@ function writePcm16MonoWavHeader(view: DataView, dataByteLen: number, sampleRate
 }
 
 /**
- * Збирає таймлайн озвучки + SFX у `voice_sfx.wav` та фонову музику у `music_bed.wav` (16kHz PCM).
+ * Збирає таймлайн озвучки + SFX + процедурний foley у `voice_sfx.wav`,
+ * а збагачену музичну підкладку (акорди, бас-пульс, перкусія) та сценову
+ * ембієнт-доріжку (дощ / кухня / робоче місце) — у `music_bed.wav` (16kHz PCM).
+ * FFmpeg далі робить sidechain-дакінг усього bed-у під голос та SFX.
  */
 export async function buildMasterAudioTracks(
   timeline: ResolvedTimeline,
@@ -170,6 +173,7 @@ export async function buildMasterAudioTracks(
   const sr = 16000;
   const totalSamples = Math.max(sr, Math.ceil(timeline.totalDurationSec * sr));
   const voiceMix = new Int16Array(totalSamples);
+  const clampMix = (v: number) => Math.max(-32760, Math.min(32760, Math.round(v)));
 
   for (const line of timeline.lines) {
     const wavPath = wavPathsByLineId[line.lineId];
@@ -200,8 +204,7 @@ export async function buildMasterAudioTracks(
     const sampleCount = Math.floor(dataLen / 2);
     for (let i = 0; i < sampleCount && startSample + i < totalSamples; i++) {
       const s = view.getInt16(dataOff + i * 2, true);
-      const mixed = (voiceMix[startSample + i] ?? 0) + s;
-      voiceMix[startSample + i] = Math.max(-32760, Math.min(32760, mixed));
+      voiceMix[startSample + i] = clampMix((voiceMix[startSample + i] ?? 0) + s);
     }
   }
 
@@ -226,8 +229,7 @@ export async function buildMasterAudioTracks(
         const sampleCount = Math.floor((buf.byteLength - 44) / 2);
         for (let i = 0; i < sampleCount && startSample + i < totalSamples; i++) {
           const s = Math.round(view.getInt16(44 + i * 2, true) * gain);
-          const mixed = (voiceMix[startSample + i] ?? 0) + s;
-          voiceMix[startSample + i] = Math.max(-32760, Math.min(32760, mixed));
+          voiceMix[startSample + i] = clampMix((voiceMix[startSample + i] ?? 0) + s);
         }
         continue;
       }
@@ -238,22 +240,160 @@ export async function buildMasterAudioTracks(
       const t = i / sr;
       const env = Math.exp(-t * 11);
       const sweep = Math.sin(2 * Math.PI * (520 - t * 900) * t);
-      const val = Math.round(sweep * env * 12000 * gain);
-      const mixed = (voiceMix[startSample + i] ?? 0) + val;
-      voiceMix[startSample + i] = Math.max(-32760, Math.min(32760, mixed));
+      voiceMix[startSample + i] = clampMix((voiceMix[startSample + i] ?? 0) + sweep * env * 12000 * gain);
     }
   }
 
-  // М'яка фонова ембієнт-доріжка для sidechain дакінгу у FFmpeg
+  // Foley-шар для рухів/реакцій/кидків, навіть якщо автор не додав окремий sfx-акт.
+  for (const ra of timeline.acts) {
+    const act = ra.act;
+    if (act.do === "sfx" || act.do === "cam" || act.do === "custom") continue;
+    let mode: "thud" | "whoosh" | "rattle" | null = null;
+    let dur = 0.24;
+    let gain = 0.75;
+    if (act.do === "react") {
+      if (act.kind === "bounce" || act.kind === "fall" || act.kind === "recoil" || act.kind === "squash") {
+        mode = "thud";
+        dur = 0.26;
+        gain = act.kind === "fall" ? 0.95 : 0.72;
+      } else if (act.kind === "shake" || act.kind === "spin") {
+        mode = "rattle";
+        dur = 0.24;
+        gain = 0.55;
+      }
+    } else if (act.do === "move") {
+      mode = act.style === "jump" || act.style === "fly" ? "whoosh" : "thud";
+      dur = act.style === "jump" || act.style === "fly" ? 0.34 : 0.16;
+      gain = act.style === "storm" ? 0.8 : 0.5;
+    } else if (act.do === "throw") {
+      mode = "whoosh";
+      dur = 0.3;
+      gain = 0.68;
+    } else if (act.do === "cutaway" && act.transition === "glitch") {
+      mode = "rattle";
+      dur = 0.22;
+      gain = 0.6;
+    }
+    if (!mode) continue;
+    const startSample = Math.floor(ra.startSec * sr);
+    if (startSample >= totalSamples) continue;
+    const count = Math.min(Math.floor(dur * sr), totalSamples - startSample);
+    let seed = 0x9e3779b9;
+    for (const ch of `${act.do}:${act.id ?? ""}`) {
+      seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) >>> 0;
+    }
+    for (let i = 0; i < count; i++) {
+      const lt = i / sr;
+      const p = i / Math.max(1, count - 1);
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = (seed / 0xffffffff) * 2 - 1;
+      let val = 0;
+      if (mode === "thud") {
+        val = Math.sin(2 * Math.PI * (72 - lt * 60) * lt) * Math.exp(-lt * 17) * 4200 * gain;
+      } else if (mode === "whoosh") {
+        const env = Math.sin(Math.PI * Math.min(1, Math.max(0, p)));
+        const sweep = Math.sin(2 * Math.PI * (140 + lt * 620) * lt);
+        val = (sweep * 0.45 + noise * 0.55) * env * 2800 * gain;
+      } else {
+        const env = (1 - p) * Math.exp(-lt * 5);
+        val = (noise * 0.72 + Math.sin(2 * Math.PI * 950 * lt) * 0.28) * env * 2600 * gain;
+      }
+      voiceMix[startSample + i] = clampMix((voiceMix[startSample + i] ?? 0) + val);
+    }
+  }
+
+  // Музична підкладка + сценова ембієнт-доріжка (обидві duck-яться під голос у FFmpeg).
   const musicBed = new Int16Array(totalSamples);
+  const episodeTimeline = timeline as ResolvedTimeline & {
+    scenes?: Array<{
+      startSec: number;
+      endSec: number;
+      scene?: { bg?: string; atmosphere?: string };
+    }>;
+  };
+  const segments = episodeTimeline.scenes ?? [];
+  const chordProgression: ReadonlyArray<readonly [number, number, number]> = [
+    [110.0, 164.81, 220.0],
+    [87.31, 130.81, 174.61],
+    [130.81, 196.0, 261.63],
+    [98.0, 146.83, 196.0],
+  ];
+  const modeForScene = (scene?: { bg?: string; atmosphere?: string }): "rain" | "kitchen" | "workbench" | "room" => {
+    const bg = (scene?.bg ?? "").toLowerCase();
+    const atmo = (scene?.atmosphere ?? "").toLowerCase();
+    if (atmo === "rain" || bg.includes("rain") || bg.includes("balcony") || bg.includes("rooftop")) {
+      return "rain";
+    }
+    if (bg.includes("kitchen")) return "kitchen";
+    if (bg.includes("workbench") || bg.includes("desk") || bg.includes("room")) return "workbench";
+    return "room";
+  };
+  let segIdx = 0;
+  let ambienceMode = modeForScene(segments[0]?.scene);
+  let noiseState = 0x1a2b3c4d;
+  let smoothNoise = 0;
+  let ambGain = 0;
+
   for (let i = 0; i < totalSamples; i++) {
     const t = i / sr;
-    const pad =
-      0.45 * Math.sin(2 * Math.PI * 110 * t) +
-      0.35 * Math.sin(2 * Math.PI * 164.81 * t) +
-      0.2 * Math.sin(2 * Math.PI * 220 * t);
-    const lfo = 0.75 + 0.25 * Math.sin(2 * Math.PI * 0.4 * t);
-    musicBed[i] = Math.round(pad * lfo * 4800);
+    while (segIdx + 1 < segments.length && t >= segments[segIdx + 1]!.startSec) {
+      segIdx += 1;
+      ambienceMode = modeForScene(segments[segIdx]?.scene);
+    }
+
+    const chordLen = 3.2;
+    const chordPos = t / chordLen;
+    const chordIdx = ((Math.floor(chordPos) % chordProgression.length) + chordProgression.length) % chordProgression.length;
+    const chordFrac = chordPos - Math.floor(chordPos);
+    const currentChord = chordProgression[chordIdx]!;
+    const nextChord = chordProgression[(chordIdx + 1) % chordProgression.length]!;
+    const blend = chordFrac > 0.78 ? (chordFrac - 0.78) / 0.22 : 0;
+    let pad = 0;
+    for (let n = 0; n < 3; n++) {
+      const freq = currentChord[n]! * (1 - blend) + nextChord[n]! * blend;
+      const amp = n === 0 ? 0.42 : n === 1 ? 0.3 : 0.22;
+      pad += Math.sin(2 * Math.PI * freq * t) * amp;
+    }
+    const lfo = 0.78 + 0.22 * Math.sin(2 * Math.PI * 0.32 * t);
+    let music = pad * lfo * 3200;
+    // М'який бас-пульс кожні 0.8с (з нуля, без клацання на межі).
+    const beatPhase = t % 0.8;
+    music += Math.sin(2 * Math.PI * 52 * beatPhase) * Math.exp(-beatPhase * 9) * 1300;
+    // Тихий арпеджіо-перкусійний штрих кожні 0.4с.
+    const pluckPhase = t % 0.4;
+    const pluckNote = currentChord[Math.floor(t / 0.4) % 3]! * 2;
+    music += Math.sin(2 * Math.PI * pluckNote * pluckPhase) * Math.exp(-pluckPhase * 13) * 620;
+
+    noiseState = (Math.imul(noiseState, 1664525) + 1013904223) >>> 0;
+    const white = (noiseState / 0xffffffff) * 2 - 1;
+    smoothNoise = smoothNoise * 0.94 + white * 0.06;
+    const targetAmbGain = ambienceMode === "rain" ? 1.0 : ambienceMode === "room" ? 0.55 : 0.8;
+    ambGain += (targetAmbGain - ambGain) * 0.00035;
+
+    let ambience = 0;
+    if (ambienceMode === "rain") {
+      const hiss = white * 0.45 + (white - smoothNoise) * 0.55;
+      ambience = (hiss * 2500 + Math.sin(2 * Math.PI * 70 * t) * 120) * (0.78 + 0.22 * Math.sin(2 * Math.PI * 0.13 * t));
+    } else if (ambienceMode === "kitchen") {
+      ambience =
+        (Math.sin(2 * Math.PI * 50 * t) * 0.45 +
+          Math.sin(2 * Math.PI * 100 * t) * 0.28 +
+          Math.sin(2 * Math.PI * 120 * t) * 0.12 +
+          smoothNoise * 0.35) *
+        2100 *
+        (0.8 + 0.2 * Math.sin(2 * Math.PI * 0.27 * t));
+    } else if (ambienceMode === "workbench") {
+      ambience =
+        (Math.sin(2 * Math.PI * 50 * t) * 0.4 +
+          Math.sin(2 * Math.PI * 100 * t) * 0.22 +
+          smoothNoise * 0.28) *
+        1700 *
+        (0.82 + 0.18 * Math.sin(2 * Math.PI * 0.21 * t));
+    } else {
+      ambience = (smoothNoise * 0.4 + Math.sin(2 * Math.PI * 60 * t) * 0.2) * 1100;
+    }
+
+    musicBed[i] = clampMix(music + ambience * ambGain);
   }
 
   for (const [dest, pcm] of [

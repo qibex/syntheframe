@@ -37,8 +37,9 @@ export function useRenderQueue(
   );
 
   useEffect(() => {
-    if (!hasActiveJobs && !isQueueScreenVisible) return;
-    const intervalMs = hasActiveJobs ? 750 : 2500;
+    // Полінг активний завжди: навіть у редакторі ловимо новий рендер і показуємо
+    // живу візуалізацію створення, а на екрані черги — швидше (750 мс).
+    const intervalMs = hasActiveJobs ? 750 : isQueueScreenVisible ? 2500 : 4000;
     const timer = window.setInterval(() => {
       void refresh();
     }, intervalMs);

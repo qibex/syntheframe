@@ -55,27 +55,50 @@ export function removeLineAndOrphanActs(scene: SceneDsl, lineId: string): SceneD
   };
 }
 
-export function buildNewSceneTemplate(nextIndex: number): {
+export function getNextSceneNumber(scenes: SceneDsl[]): number {
+  let maxNumber = 0;
+  for (const scene of scenes) {
+    const match = scene.id.match(/^(?:sc_|ep_s|s)(\d+)/i);
+    if (match?.[1]) {
+      const n = Number(match[1]);
+      if (Number.isFinite(n)) maxNumber = Math.max(maxNumber, n);
+    }
+  }
+  return Math.max(maxNumber, scenes.length) + 1;
+}
+
+export function buildNextLineId(scene: SceneDsl, sceneIndex: number): string {
+  const match = scene.id.match(/^(?:sc_|ep_s|s)(\d+)/i);
+  const num = String(match?.[1] ? Number(match[1]) : sceneIndex + 1).padStart(2, "0");
+  const existing = new Set(scene.lines.map((l) => l.id));
+  let k = scene.lines.length + 1;
+  while (existing.has(`s${num}_l${k}`)) k++;
+  return `s${num}_l${k}`;
+}
+
+export function buildNewSceneTemplate(
+  nextIndex: number,
+  defaults?: { bg?: string; characterId?: string }
+): {
   scene: SceneDsl;
   firstLineId: string;
 } {
   const nextNum = String(nextIndex).padStart(2, "0");
   const firstLineId = `s${nextNum}_l1`;
+  const characterId = defaults?.characterId ?? "ray";
+  const bg = defaults?.bg ?? "lab_workbench";
   return {
     firstLineId,
     scene: {
-      id: `sc_${nextNum}_${Date.now().toString(36)}`,
+      id: `sc_${nextNum}`,
       title: `Сцена ${nextNum}`,
-      bg: "lab_workbench",
+      bg,
       cam: "wide",
-      cast: [
-        { id: "kai", slot: "left", flip: false },
-        { id: "mira", slot: "right", flip: true },
-      ],
+      cast: [{ id: characterId, slot: "left", flip: false }],
       lines: [
         {
           id: firstLineId,
-          who: "kai",
+          who: characterId,
           e: "calm",
           t: "Нова сцена готова до запису реплік.",
         },

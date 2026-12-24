@@ -1,4 +1,13 @@
-import { Cpu, Database, HardDrive, KeyRound, Sparkles, Volume2, X } from "lucide-react";
+import {
+  Clapperboard,
+  Cpu,
+  Database,
+  HardDrive,
+  KeyRound,
+  Sparkles,
+  Volume2,
+  X,
+} from "lucide-react";
 import type { SidecarHealth } from "../../lib/sidecar";
 
 export type StudioTtsProvider = "gemini-tts" | "edge-tts" | "piper" | "elevenlabs";
@@ -10,10 +19,12 @@ export interface StudioSettingsModalProps {
   geminiApiKey: string;
   geminiTtsModel: string;
   vaApiEnabled: boolean;
+  liveCreationEnabled?: boolean;
   onChangeTtsProvider: (provider: StudioTtsProvider) => void;
   onChangeGeminiApiKey: (key: string) => void;
   onChangeGeminiTtsModel: (model: string) => void;
   onToggleVaApi: () => void;
+  onToggleLiveCreation?: () => void;
   onClose: () => void;
 }
 
@@ -24,10 +35,12 @@ export function StudioSettingsModal({
   geminiApiKey,
   geminiTtsModel,
   vaApiEnabled,
+  liveCreationEnabled = true,
   onChangeTtsProvider,
   onChangeGeminiApiKey,
   onChangeGeminiTtsModel,
   onToggleVaApi,
+  onToggleLiveCreation,
   onClose,
 }: StudioSettingsModalProps) {
   if (!open) return null;
@@ -136,6 +149,38 @@ export function StudioSettingsModal({
               </label>
             </div>
           </div>
+
+          {/* Візуалізація створення відео в редакторі */}
+          {onToggleLiveCreation && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={liveCreationEnabled}
+              onClick={onToggleLiveCreation}
+              className="flex w-full items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface p-3.5 text-left transition-colors hover:bg-surface-hover"
+            >
+              <span className="flex flex-col gap-0.5">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-on-surface">
+                  <Clapperboard className="h-3.5 w-3.5 text-primary" />
+                  Візуалізація створення відео
+                </span>
+                <span className="text-[11px] text-on-surface-variant">
+                  Показувати в редакторі репліки, відео, субтитри, голос, музику, SFX і кадри під час рендеру
+                </span>
+              </span>
+              <span
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                  liveCreationEnabled ? "bg-primary" : "bg-outline"
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                    liveCreationEnabled ? "translate-x-[18px]" : "translate-x-0.5"
+                  }`}
+                />
+              </span>
+            </button>
+          )}
 
           {/* Апаратне прискорення та профіль пам'яті */}
           <div className="grid grid-cols-2 gap-3">

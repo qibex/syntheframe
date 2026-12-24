@@ -66,7 +66,7 @@ export function SceneSetupModal({
     } else {
       const num = String(nextSceneNumber).padStart(2, "0");
       setTitle(`Сцена ${num}`);
-      setSceneId(`ep_s${num}`);
+      setSceneId(`sc_${num}`);
       setBgId(library.backgrounds[0]?.meta?.id ?? library.backgrounds[0]?.id.replace(/^bg_/, "") ?? "lab_workbench");
       setCamZoom(1.0);
       setFraming("medium");

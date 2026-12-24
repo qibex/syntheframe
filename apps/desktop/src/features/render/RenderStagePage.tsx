@@ -135,6 +135,95 @@ async function waitForAllImages(): Promise<void> {
   );
 }
 
+function easeOutCubic(t: number): number {
+  const clamped = Math.min(1, Math.max(0, t));
+  return 1 - Math.pow(1 - clamped, 3);
+}
+
+function OutroStageOverlay({
+  title,
+  outroTimeSec,
+  outroDurationSec,
+}: {
+  title: string;
+  outroTimeSec: number;
+  outroDurationSec: number;
+}) {
+  const enter = easeOutCubic(outroTimeSec / 0.7);
+  const exit = easeOutCubic(Math.max(0, outroDurationSec - outroTimeSec) / 0.45);
+  const opacity = Math.min(1, Math.max(0, enter * exit));
+  const lineProgress = easeOutCubic((outroTimeSec - 0.25) / 0.9);
+  const pulse = 0.72 + 0.28 * Math.sin(outroTimeSec * 2.4);
+  const cardShiftPx = (1 - enter) * 22;
+
+  return (
+    <div
+      data-outro-card="true"
+      className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center overflow-hidden px-7 text-center"
+      style={{ opacity }}
+    >
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 78% 56% at 50% 44%, rgba(14,18,28,0.76) 0%, rgba(7,9,14,0.93) 72%, rgba(4,5,8,0.98) 100%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 90% at 50% 0%, rgba(62,144,255,0.22) 0%, transparent 72%)",
+          opacity: pulse,
+        }}
+      />
+      <div
+        className="relative flex w-full max-w-[300px] flex-col items-center"
+        style={{
+          transform: `translateY(${cardShiftPx.toFixed(2)}px) scale(${(0.96 + 0.04 * enter).toFixed(4)})`,
+        }}
+      >
+        <span
+          className="text-[8px] font-semibold uppercase tracking-[0.42em] text-primary"
+          style={{ textShadow: "0 0 14px rgba(62,144,255,0.65)" }}
+        >
+          SyntheFrame
+        </span>
+        <div
+          className="mt-3 h-[1.5px] overflow-hidden rounded-full bg-white/10"
+          style={{ width: `${Math.round(lineProgress * 100)}%` }}
+        >
+          <div className="h-full w-full bg-gradient-to-r from-primary via-[#64D2FF] to-transparent" />
+        </div>
+        <h1 className="mt-4 max-w-[280px] text-pretty font-display text-[24px] font-semibold leading-[1.14] text-white">
+          {title}
+        </h1>
+        <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.28em] text-white/55">
+          Далі буде…
+        </p>
+        <div
+          className="mt-5 flex items-center gap-1.5"
+          aria-hidden="true"
+        >
+          {[0, 1, 2, 3, 4].map((idx) => {
+            const wave = 0.35 + 0.65 * Math.abs(Math.sin(outroTimeSec * 2.2 + idx * 0.9));
+            return (
+              <span
+                key={idx}
+                className="w-[2px] rounded-full bg-primary"
+                style={{ height: `${Math.round(4 + wave * 12)}px`, opacity: wave }}
+              />
+            );
+          })}
+        </div>
+        <span className="mt-3 text-[8px] tracking-[0.18em] text-white/35">
+          9:16 · 1080×1920 · 24 FPS
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function pickActiveSegment(
   segments: ResolvedSceneSegment[],
   globalTimeSec: number
@@ -215,6 +304,9 @@ export function RenderStagePage() {
     if (!payload || payload.timeline.scenes.length === 0) return null;
     const fps = payload.timeline.fps || 24;
     const globalTimeSec = frame / fps;
+    const outroStartSec = payload.timeline.outroStartSec;
+    const isOutro =
+      outroStartSec !== undefined && globalTimeSec >= outroStartSec - 1e-6;
     const segment = pickActiveSegment(payload.timeline.scenes, globalTimeSec);
     if (!segment) return null;
 
@@ -223,6 +315,17 @@ export function RenderStagePage() {
       Math.min(segment.durationSec, globalTimeSec - segment.startSec)
     );
 
+    if (isOutro) {
+      return {
+        segment,
+        localTimeSec: segment.durationSec,
+        activeLine: undefined,
+        isOutro: true,
+        outroTimeSec: Math.max(0, globalTimeSec - (outroStartSec ?? 0)),
+        outroDurationSec: payload.timeline.outroDurationSec,
+      };
+    }
+
     const activeTiming = segment.localTimeline.lines.find(
       (l) => localTimeSec >= l.startSec && localTimeSec <= l.endSec
     );
@@ -230,7 +333,14 @@ export function RenderStagePage() {
       ? segment.scene.lines.find((l) => l.id === activeTiming.lineId)
       : undefined;
 
-    return { segment, localTimeSec, activeLine };
+    return {
+      segment,
+      localTimeSec,
+      activeLine,
+      isOutro: false,
+      outroTimeSec: 0,
+      outroDurationSec: 0,
+    };
   }, [payload, frame]);
 
   return (
@@ -239,18 +349,27 @@ export function RenderStagePage() {
       className="relative h-screen w-screen overflow-hidden bg-[#0A0A0C]"
     >
       {payload && stageState ? (
-        <HyperFramesStage2D
-          key={stageState.segment.sceneId}
-          scene={stageState.segment.scene}
-          resolvedTimeline={stageState.segment.localTimeline}
-          activeLine={stageState.activeLine}
-          currentTimeSec={stageState.localTimeSec}
-          isPlaying={true}
-          deterministic={true}
-          rigsById={payload.rigsById}
-          customPresets={payload.customPresets}
-          backgrounds={payload.backgrounds}
-        />
+        <div className="relative h-full w-full overflow-hidden">
+          <HyperFramesStage2D
+            key={stageState.segment.sceneId}
+            scene={stageState.segment.scene}
+            resolvedTimeline={stageState.segment.localTimeline}
+            activeLine={stageState.activeLine}
+            currentTimeSec={stageState.localTimeSec}
+            isPlaying={true}
+            deterministic={true}
+            rigsById={payload.rigsById}
+            customPresets={payload.customPresets}
+            backgrounds={payload.backgrounds}
+          />
+          {stageState.isOutro && (
+            <OutroStageOverlay
+              title={payload.episode.title ?? payload.episode.id}
+              outroTimeSec={stageState.outroTimeSec}
+              outroDurationSec={stageState.outroDurationSec}
+            />
+          )}
+        </div>
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-[#0A0A0C] text-xs text-white/40">
           SyntheFrame Render Stage Ready

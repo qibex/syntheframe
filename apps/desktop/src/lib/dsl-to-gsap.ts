@@ -300,15 +300,18 @@ export function dslToGsapTimeline(
     if (char.torsoEl) {
       for (let t = 0; t < resolved.totalDurationSec; t += 2.2) {
         if (isCharBusy(charId, t, 2.0)) continue;
-        animateJoint(tl, char.torsoEl, { scaleY: 1.016, duration: 1.05, ease: "sine.inOut" }, t);
-        animateJoint(tl, char.torsoEl, { scaleY: 1, duration: 1.05, ease: "sine.inOut" }, t + 1.05);
+        const breathAmp = targets.floatingChars?.[charId] ? 1.012 : 1.024;
+        const breathLift = targets.floatingChars?.[charId] ? -0.4 : -0.9;
+        animateJoint(tl, char.torsoEl, { scaleY: breathAmp, y: breathLift, duration: 1.05, ease: "sine.inOut" }, t);
+        animateJoint(tl, char.torsoEl, { scaleY: 1, y: 0, duration: 1.05, ease: "sine.inOut" }, t + 1.05);
       }
     }
     if (targets.floatingChars?.[charId] && char.torsoEl) {
-      for (let t = 0; t < resolved.totalDurationSec; t += 1.8) {
-        if (isCharBusy(charId, t, 1.7)) continue;
-        animateJoint(tl, char.torsoEl, { y: -4.5, rotation: 1.6, duration: 0.88, ease: "sine.inOut" }, t);
-        animateJoint(tl, char.torsoEl, { y: 3.5, rotation: -1.4, duration: 0.88, ease: "sine.inOut" }, t + 0.88);
+      // Левітація голограми/маскота: безперервний плавний дрейф по X/Y з нахилом.
+      for (let t = 0; t < resolved.totalDurationSec; t += 1.6) {
+        if (isCharBusy(charId, t, 1.5)) continue;
+        animateJoint(tl, char.torsoEl, { y: -5.5, x: 2.4, rotation: 2.0, duration: 0.78, ease: "sine.inOut" }, t);
+        animateJoint(tl, char.torsoEl, { y: 3.5, x: -2.4, rotation: -1.8, duration: 0.78, ease: "sine.inOut" }, t + 0.78);
       }
     }
     if (char.armLeftEl) {
@@ -393,15 +396,43 @@ export function dslToGsapTimeline(
       }
       lastPoseByChar.set(line.who, poseForLine);
     }
-    animateJoint(tl, speaker.headEl, { rotation: 2.8, duration: 0.18, ease: "power2.out" }, line.startSec);
-    animateJoint(tl, speaker.headEl, { rotation: 0, duration: 0.32, ease: "sine.inOut" }, line.startSec + 0.24);
-    animateJoint(tl, speaker.browsEl, { y: -1.5, duration: 0.14, ease: "power2.out" }, Math.max(0, line.startSec - 0.08));
+    // Мовленнєва артикуляція тіла: серія дрібних кивків у ритмі фраз,
+    // синхронна з віземами (замість однієї статичної «репліки-старту»).
+    const speechPulses = Math.max(2, Math.min(9, Math.round(line.durationSec / 0.3)));
+    const usableSpeechSec = Math.max(0.35, line.durationSec - 0.12);
+    const speechStress =
+      line.emotion === "shock" || line.emotion === "angry" || line.emotion === "manic"
+        ? 1.35
+        : 1.0;
+    for (let p = 0; p < speechPulses; p++) {
+      const at = line.startSec + 0.04 + (p * usableSpeechSec) / speechPulses;
+      const step = usableSpeechSec / speechPulses;
+      const dir = p % 2 === 0 ? 1 : -1;
+      const amp = Math.min(4.2, 2.1 * speechStress * (p === 0 ? 1.25 : 1));
+      const outDur = Math.min(0.1, step * 0.35);
+      const backDur = Math.min(0.18, step * 0.55);
+      animateJoint(tl, speaker.headEl, { rotation: dir * amp, y: -0.9, duration: outDur, ease: "power2.out" }, at);
+      animateJoint(tl, speaker.headEl, { rotation: 0, y: 0, duration: backDur, ease: "sine.inOut" }, at + outDur);
+    }
+    // Акцент брів на старті репліки (підіймаються вище в емоційних фразах).
+    const browLift = line.emotion === "shock" || line.emotion === "joy" ? -2.0 : -1.4;
+    animateJoint(tl, speaker.browsEl, { y: browLift, duration: 0.14, ease: "power2.out" }, Math.max(0, line.startSec - 0.08));
     animateJoint(tl, speaker.browsEl, { y: 0, duration: 0.28, ease: "sine.inOut" }, line.startSec + 0.22);
     if (!isCharBusy(line.who, line.startSec, 0.7)) {
       animateJoint(tl, speaker.armRightLowerEl, { rotation: -9, duration: 0.22, ease: "back.out(1.4)" }, line.startSec);
       animateJoint(tl, speaker.armRightLowerEl, { rotation: 0, duration: 0.38, ease: "power2.out" }, line.startSec + 0.35);
       animateJoint(tl, speaker.handRightEl, { rotation: -7, duration: 0.2, ease: "power2.out" }, line.startSec + 0.06);
       animateJoint(tl, speaker.handRightEl, { rotation: 0, duration: 0.32, ease: "sine.inOut" }, line.startSec + 0.38);
+    }
+    // Додатковий жест-підсилення в середині довгої репліки (анти-статика).
+    if (line.durationSec > 1.8) {
+      const midAt = line.startSec + line.durationSec * 0.46;
+      if (!isCharBusy(line.who, midAt, 0.55)) {
+        animateJoint(tl, speaker.armLeftLowerEl, { rotation: 8, duration: 0.19, ease: "power2.out" }, midAt);
+        animateJoint(tl, speaker.armLeftLowerEl, { rotation: 0, duration: 0.3, ease: "power2.out" }, midAt + 0.21);
+        animateJoint(tl, speaker.headEl, { rotation: -1.7, duration: 0.14, ease: "sine.out" }, midAt + 0.04);
+        animateJoint(tl, speaker.headEl, { rotation: 0, duration: 0.26, ease: "sine.inOut" }, midAt + 0.2);
+      }
     }
     addSpringFollow(tl, speaker, line.startSec, -0.5, 0.45);
   }

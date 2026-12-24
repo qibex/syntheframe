@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import {
   DEFAULT_CHARACTER_RIGS,
+  MIN_VIDEO_DURATION_SEC,
   buildScopedLineKey,
   extractEpisodeScenes,
   resolveEpisodeTimeline,
@@ -61,6 +62,16 @@ export function resolveRendersDir(dbPath: string): string {
   if (process.env.SYNTHEFRAME_RENDERS_DIR) return process.env.SYNTHEFRAME_RENDERS_DIR;
   if (dbPath === ":memory:") return resolve("/tmp/syntheframe-test-renders");
   return join(dirname(dbPath), "renders");
+}
+
+/** Мінімальна тривалість готового MP4 (за замовчуванням 61с; env override для тестів). */
+export function resolveMinRenderDurationSec(): number {
+  const raw = process.env.SYNTHEFRAME_MIN_RENDER_DURATION_SEC;
+  if (raw !== undefined && raw.trim() !== "") {
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed)) return Math.max(0, parsed);
+  }
+  return MIN_VIDEO_DURATION_SEC;
 }
 
 const nowStamp = (): string => new Date().toTimeString().slice(0, 8);
@@ -317,6 +328,14 @@ export class SingleThreadRenderQueue {
     }
   }
 
+  private appendJobLog(jobId: string, logLine: string): void {
+    this.db
+      .query(
+        "UPDATE render_jobs SET logs_text = logs_text || char(10) || ?1, updated_at = datetime('now') WHERE id = ?2"
+      )
+      .run(`[${nowStamp()}] ${logLine}`, jobId);
+  }
+
   private async processSingleJob(job: RenderJobRecord): Promise<void> {
     const tmpDir = join(this.rendersDir, `tmp_${job.id}`);
     mkdirSync(tmpDir, { recursive: true });
@@ -400,6 +419,7 @@ export class SingleThreadRenderQueue {
         lineGapSec: 0.2,
         sceneGapSec: 0.25,
         audioByLineId,
+        minDurationSec: resolveMinRenderDurationSec(),
       });
       this.updateJobState(job.id, "hyperframes", 72, `HyperFrames: ${timeline.scenes.length} сцен 1080×1920 @ 24fps (${timeline.totalFrames} кадрів, ${timeline.totalDurationSec.toFixed(1)}с)...`);
 
@@ -444,7 +464,8 @@ export class SingleThreadRenderQueue {
             outMp4Path,
             preferVaApi: true,
             signal,
-            onLog: (msg) => this.updateJobState(job.id, "ffmpeg", 86, msg),
+            // Прогрес ffmpeg-пайплайну ведуть onFrame-події (78→96); логи не мають його відкочувати.
+            onLog: (msg) => this.appendJobLog(job.id, msg),
             feedFrames: async (writeFrame) => {
               await renderStageFramesWithChromium({
                 episode: dsl,
@@ -453,19 +474,21 @@ export class SingleThreadRenderQueue {
                 assetsRootDir: this.assetsRootDir,
                 tmpDir,
                 signal,
-                onLog: (msg) => this.updateJobState(job.id, "hyperframes", 76, msg),
+                // Логи Chromium не мають відкочувати step/progress назад із ffmpeg→hyperframes.
+                onLog: (msg) => this.appendJobLog(job.id, msg),
                 onFrame: async (pngBytes, frameIdx, totalFrames) => {
                   throwIfCancelled();
                   await writeFrame(pngBytes);
-                  if (frameIdx === 0 || (frameIdx + 1) % 24 === 0 || frameIdx === totalFrames - 1) {
+                  if (frameIdx === 0 || (frameIdx + 1) % 6 === 0 || frameIdx === totalFrames - 1) {
                     const pct = 78 + Math.round(((frameIdx + 1) / Math.max(1, totalFrames)) * 18);
+                    const frameNote = `Кадр ${frameIdx + 1}/${totalFrames} 2D-сцени`;
                     this.updateJobState(
                       job.id,
                       "ffmpeg",
                       Math.min(96, pct),
                       frameIdx === totalFrames - 1
                         ? `Захоплено ${totalFrames}/${totalFrames} кадрів 2D-сцени, фіналізація MP4...`
-                        : undefined
+                        : `${frameNote} (${pct}%)`
                     );
                   }
                 },
