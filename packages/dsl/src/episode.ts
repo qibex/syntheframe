@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ActSchema, type Act } from "./actions";
 import { EmotionSchema } from "./emotions";
+import { IkiCueSchema } from "./iki";
 
 export const LineSchema = z.object({
   id: z.string().min(1),
@@ -140,7 +141,7 @@ function validateLineAndActAnchors(
     if (!line) continue;
     if (seenIds.has(line.id)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["lines", i, "id"],
         message: `Дублікат ID репліки: "${line.id}"`,
       });
@@ -155,7 +156,7 @@ function validateLineAndActAnchors(
     const refId = act.at.replace(/^(after:|before:)/, "");
     if (!seenIds.has(refId)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["acts", i, "at"],
         message: `Дія посилається на невідому репліку "${refId}" у полі at="${act.at}"`,
       });
